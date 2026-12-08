@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="707 319 238 67" width="238" height="67" role="img" aria-label="Execute stage box">
+  <title>Execute stage box</title>
+  <rect x="711" y="323" width="230" height="59" rx="8" fill="#ff9778" />
+  <g transform="translate(730 338) scale(0.82)">
+    <path d="M0 0l14 5 7 9 7-5 15 5-13 22-30-10z" fill="none" stroke="#292348" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+  <text x="794" y="363" fill="#292348" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="800" text-anchor="start">EX</text>
+</svg>

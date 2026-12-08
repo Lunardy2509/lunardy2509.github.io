@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 245 947 374" width="947" height="374" role="img" aria-label="Ideal five-stage pipeline timing for four instructions">
+  <title>Ideal five-stage pipeline timing for four instructions</title>
+  <path d="M145 280v290" fill="none" stroke="#38525b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="150" y="269" fill="#ecf4e9" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="600" text-anchor="start">T1</text>
+  <path d="M251 280v290" fill="none" stroke="#38525b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="256" y="269" fill="#ecf4e9" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="600" text-anchor="start">T2</text>
+  <path d="M357 280v290" fill="none" stroke="#38525b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="362" y="269" fill="#ecf4e9" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="600" text-anchor="start">T3</text>
+  <path d="M463 280v290" fill="none" stroke="#38525b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="468" y="269" fill="#ecf4e9" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="600" text-anchor="start">T4</text>
+  <path d="M569 280v290" fill="none" stroke="#38525b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="574" y="269" fill="#ecf4e9" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="600" text-anchor="start">T5</text>
+  <path d="M675 280v290" fill="none" stroke="#38525b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="680" y="269" fill="#ecf4e9" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="600" text-anchor="start">T6</text>
+  <path d="M781 280v290" fill="none" stroke="#38525b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="786" y="269" fill="#ecf4e9" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="600" text-anchor="start">T7</text>
+  <path d="M887 280v290" fill="none" stroke="#38525b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="892" y="269" fill="#ecf4e9" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="600" text-anchor="start">T8</text>
+  <text x="60" y="329" fill="#80debd" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="600" text-anchor="start">I01</text>
+  <rect x="147" y="298" width="97" height="46" rx="22" fill="#80debd" />
+  <text x="196" y="329" fill="#152d38" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" text-anchor="middle">IF</text>
+  <rect x="253" y="298" width="97" height="46" rx="22" fill="#b5cbe4" />
+  <text x="302" y="329" fill="#152d38" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" text-anchor="middle">ID</text>
+  <rect x="359" y="298" width="97" height="46" rx="22" fill="#ffc96b" />
+  <text x="408" y="329" fill="#152d38" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" text-anchor="middle">EX</text>
+  <rect x="465" y="298" width="97" height="46" rx="22" fill="#f49c84" />
+  <text x="514" y="329" fill="#152d38" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" text-anchor="middle">MEM</text>
+  <rect x="571" y="298" width="97" height="46" rx="22" fill="#c7b4db" />
+  <text x="620" y="329" fill="#152d38" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" text-anchor="middle">WB</text>
+  <text x="60" y="394" fill="#80debd" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="600" text-anchor="start">I02</text>
+  <rect x="253" y="363" width="97" height="46" rx="22" fill="#80debd" />
+  <text x="302" y="394" fill="#152d38" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" text-anchor="middle">IF</text>
+  <rect x="359" y="363" width="97" height="46" rx="22" fill="#b5cbe4" />
+  <text x="408" y="394" fill="#152d38" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" text-anchor="middle">ID</text>
+  <rect x="465" y="363" width="97" height="46" rx="22" fill="#ffc96b" />
+  <text x="514" y="394" fill="#152d38" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" text-anchor="middle">EX</text>
+  <rect x="571" y="363" width="97" height="46" rx="22" fill="#f49c84" />
+  <text x="620" y="394" fill="#152d38" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" text-anchor="middle">MEM</text>
+  <rect x="677" y="363" width="97" height="46" rx="22" fill="#c7b4db" />
+  <text x="726" y="394" fill="#152d38" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" text-anchor="middle">WB</text>
+  <text x="60" y="459" fill="#80debd" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="600" text-anchor="start">I03</text>
+  <rect x="359" y="428" width="97" height="46" rx="22" fill="#80debd" />
+  <text x="408" y="459" fill="#152d38" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" text-anchor="middle">IF</text>
+  <rect x="465" y="428" width="97" height="46" rx="22" fill="#b5cbe4" />
+  <text x="514" y="459" fill="#152d38" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" text-anchor="middle">ID</text>
+  <rect x="571" y="428" width="97" height="46" rx="22" fill="#ffc96b" />
+  <text x="620" y="459" fill="#152d38" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" text-anchor="middle">EX</text>
+  <rect x="677" y="428" width="97" height="46" rx="22" fill="#f49c84" />
+  <text x="726" y="459" fill="#152d38" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" text-anchor="middle">MEM</text>
+  <rect x="783" y="428" width="97" height="46" rx="22" fill="#c7b4db" />
+  <text x="832" y="459" fill="#152d38" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" text-anchor="middle">WB</text>
+  <text x="60" y="524" fill="#80debd" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="600" text-anchor="start">I04</text>
+  <rect x="465" y="493" width="97" height="46" rx="22" fill="#80debd" />
+  <text x="514" y="524" fill="#152d38" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" text-anchor="middle">IF</text>
+  <rect x="571" y="493" width="97" height="46" rx="22" fill="#b5cbe4" />
+  <text x="620" y="524" fill="#152d38" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" text-anchor="middle">ID</text>
+  <rect x="677" y="493" width="97" height="46" rx="22" fill="#ffc96b" />
+  <text x="726" y="524" fill="#152d38" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" text-anchor="middle">EX</text>
+  <rect x="783" y="493" width="97" height="46" rx="22" fill="#f49c84" />
+  <text x="832" y="524" fill="#152d38" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" text-anchor="middle">MEM</text>
+  <rect x="889" y="493" width="97" height="46" rx="22" fill="#c7b4db" />
+  <text x="938" y="524" fill="#152d38" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" text-anchor="middle">WB</text>
+  <text x="62" y="607" fill="#ecf4e9" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="600" text-anchor="start">IF Fetch</text>
+  <text x="254" y="607" fill="#ecf4e9" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="600" text-anchor="start">ID Decode</text>
+  <text x="446" y="607" fill="#ecf4e9" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="600" text-anchor="start">EX Execute</text>
+  <text x="638" y="607" fill="#ecf4e9" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="600" text-anchor="start">MEM Memory</text>
+  <text x="830" y="607" fill="#ecf4e9" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="600" text-anchor="start">WB Writeback</text>
+</svg>

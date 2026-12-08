@@ -4,7 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Header from "../components/header";
 import Hero from "../components/hero";
 import About from "../components/about";
+import ArchitectureCover from "../components/ArchitectureCover";
 import Projects from "../components/projects";
+import ChipPressGallery from "../components/ChipPressGallery";
+import SiliconStudies from "../components/SiliconStudies";
 import Contact from "../components/contact";
 import { ThemeProvider } from "../components/ThemeProvider";
 import { useTranslation } from "../lib/i18n";
@@ -36,10 +39,13 @@ export default function Home() {
       <main className="min-h-screen transition-background duration-500">
         <Header t={t} locale={locale} />
         <Hero t={t} locale={locale} onScroll={handleScrollToProjects} />
+        <ArchitectureCover />
         <About t={t} locale={locale} />
         <section ref={projectsRef}>
           <Projects t={t} locale={locale} />
         </section>
+        <ChipPressGallery />
+        <SiliconStudies />
         <Contact t={t} locale={locale} />
       </main>
     </ThemeProvider>

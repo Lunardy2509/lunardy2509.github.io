@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="707 200 238 67" width="238" height="67" role="img" aria-label="Decode stage box">
+  <title>Decode stage box</title>
+  <rect x="711" y="204" width="230" height="59" rx="8" fill="#bbb5e4" />
+  <g transform="translate(730 219) scale(0.82)">
+    <path d="M0 0h45v8H0z M0 13h45v8H0z M0 26h45v8H0z" fill="none" stroke="#292348" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+  <text x="794" y="244" fill="#292348" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="800" text-anchor="start">ID</text>
+</svg>

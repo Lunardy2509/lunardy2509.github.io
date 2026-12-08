@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="333 297 228 162" width="228" height="162" role="img" aria-label="Decode chip package">
+  <title>Decode chip package</title>
+  <path d="M357 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M381 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M405 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M429 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M453 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M477 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M341 345l148 -39 63 36-148 41z" fill="#e57f5c" />
+  <path d="M341 345l63 38v58l-63-38z" fill="#216766" />
+  <path d="M404 383l148 -41v58l-148 41z" fill="#262c39" />
+  <g transform="translate(427 335) scale(0.66)">
+    <g transform="translate(0 0) scale(1)">
+      <path d="M0 0h45v8H0z M0 13h45v8H0z M0 26h45v8H0z" fill="none" stroke="#262c39" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+  </g>
+  <text x="421" y="406" fill="#f6ecd5" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" text-anchor="start">ID</text>
+</svg>

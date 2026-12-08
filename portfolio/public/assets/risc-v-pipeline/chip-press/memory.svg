@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="835 297 228 162" width="228" height="162" role="img" aria-label="Memory chip package">
+  <title>Memory chip package</title>
+  <path d="M859 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M883 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M907 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M931 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M955 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M979 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M843 345l148 -39 63 36-148 41z" fill="#f0bf6f" />
+  <path d="M843 345l63 38v58l-63-38z" fill="#216766" />
+  <path d="M906 383l148 -41v58l-148 41z" fill="#262c39" />
+  <g transform="translate(929 335) scale(0.66)">
+    <g transform="translate(0 0) scale(1)">
+      <path d="M4 3h36v26H4z M11 9h22v14H11z M10 0v-5 M22 0v-5 M34 0v-5 M10 32v5 M22 32v5 M34 32v5" fill="none" stroke="#262c39" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+  </g>
+  <text x="923" y="406" fill="#f6ecd5" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" text-anchor="start">MEM</text>
+</svg>

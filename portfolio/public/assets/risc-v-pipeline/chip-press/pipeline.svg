@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="82 297 1232 201" width="1232" height="201" role="img" aria-label="Five-stage RISC-V pipeline">
+  <title>Five-stage RISC-V pipeline</title>
+  <path d="M106 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M130 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M154 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M178 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M202 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M226 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M90 345l148 -39 63 36-148 41z" fill="#f2ae53" />
+  <path d="M90 345l63 38v58l-63-38z" fill="#216766" />
+  <path d="M153 383l148 -41v58l-148 41z" fill="#262c39" />
+  <g transform="translate(176 335) scale(0.66)">
+    <g transform="translate(0 0) scale(1)">
+      <path d="M0 0h42v32H0z M7 9h26 M7 16h18 M7 23h23" fill="none" stroke="#262c39" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+  </g>
+  <text x="170" y="406" fill="#f6ecd5" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" text-anchor="start">IF</text>
+  <text x="113" y="487" fill="#262c39" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">Fetch</text>
+  <path d="M307 366h24m-7-6 7 6-7 6" fill="none" stroke="#b83e30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M357 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M381 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M405 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M429 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M453 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M477 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M341 345l148 -39 63 36-148 41z" fill="#e57f5c" />
+  <path d="M341 345l63 38v58l-63-38z" fill="#216766" />
+  <path d="M404 383l148 -41v58l-148 41z" fill="#262c39" />
+  <g transform="translate(427 335) scale(0.66)">
+    <g transform="translate(0 0) scale(1)">
+      <path d="M0 0h45v8H0z M0 13h45v8H0z M0 26h45v8H0z" fill="none" stroke="#262c39" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+  </g>
+  <text x="421" y="406" fill="#f6ecd5" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" text-anchor="start">ID</text>
+  <text x="364" y="487" fill="#262c39" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">Decode</text>
+  <path d="M558 366h24m-7-6 7 6-7 6" fill="none" stroke="#b83e30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M608 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M632 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M656 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M680 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M704 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M728 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M592 345l148 -39 63 36-148 41z" fill="#61aaa3" />
+  <path d="M592 345l63 38v58l-63-38z" fill="#216766" />
+  <path d="M655 383l148 -41v58l-148 41z" fill="#262c39" />
+  <g transform="translate(678 335) scale(0.66)">
+    <g transform="translate(0 0) scale(1)">
+      <path d="M0 0l14 5 7 9 7-5 15 5-13 22-30-10z" fill="none" stroke="#262c39" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+  </g>
+  <text x="672" y="406" fill="#f6ecd5" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" text-anchor="start">EX</text>
+  <text x="615" y="487" fill="#262c39" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">Execute</text>
+  <path d="M809 366h24m-7-6 7 6-7 6" fill="none" stroke="#b83e30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M859 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M883 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M907 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M931 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M955 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M979 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M843 345l148 -39 63 36-148 41z" fill="#f0bf6f" />
+  <path d="M843 345l63 38v58l-63-38z" fill="#216766" />
+  <path d="M906 383l148 -41v58l-148 41z" fill="#262c39" />
+  <g transform="translate(929 335) scale(0.66)">
+    <g transform="translate(0 0) scale(1)">
+      <path d="M4 3h36v26H4z M11 9h22v14H11z M10 0v-5 M22 0v-5 M34 0v-5 M10 32v5 M22 32v5 M34 32v5" fill="none" stroke="#262c39" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+  </g>
+  <text x="923" y="406" fill="#f6ecd5" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" text-anchor="start">MEM</text>
+  <text x="866" y="487" fill="#262c39" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">Memory</text>
+  <path d="M1060 366h24m-7-6 7 6-7 6" fill="none" stroke="#b83e30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M1110 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M1134 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M1158 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M1182 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M1206 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M1230 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M1094 345l148 -39 63 36-148 41z" fill="#a8b5b0" />
+  <path d="M1094 345l63 38v58l-63-38z" fill="#216766" />
+  <path d="M1157 383l148 -41v58l-148 41z" fill="#262c39" />
+  <g transform="translate(1180 335) scale(0.66)">
+    <g transform="translate(0 0) scale(1)">
+      <path d="M40 0v18H4 M14 8L4 18l10 10 M0 35h42" fill="none" stroke="#262c39" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+  </g>
+  <text x="1174" y="406" fill="#f6ecd5" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" text-anchor="start">WB</text>
+  <text x="1117" y="487" fill="#262c39" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">Writeback</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -10 192 180" width="384" height="360" role="img" aria-label="CMOS inverter">
+  <title>CMOS inverter</title>
+  <desc>A PMOS pull-up and NMOS pull-down share the input gate signal and output drain node.</desc>
+  <path d="M100 18v15h-17v24h17v48h-17v24h17v19 M79 34v22 M79 106v22 M26 81h29v-36h16 M55 81v36h24 M100 81h48 M87 18h26 M87 149h26 M92 154h16 M97 159h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M79 45a4 4 0 1 0 -8 0a4 4 0 1 0 8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="100" cy="81" r="3" fill="currentColor" />
+  <circle cx="55" cy="81" r="3" fill="currentColor" />
+  <text x="83" y="9" fill="currentColor" font-family="Menlo, Consolas, monospace" font-size="12" font-weight="600" text-anchor="start">VDD</text>
+  <text x="0" y="85" fill="currentColor" font-family="Menlo, Consolas, monospace" font-size="12" font-weight="600" text-anchor="start">IN</text>
+  <text x="152" y="85" fill="currentColor" font-family="Menlo, Consolas, monospace" font-size="12" font-weight="600" text-anchor="start">OUT</text>
+</svg>

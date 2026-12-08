@@ -1,6 +1,7 @@
 // File: components/hero.tsx
 "use client";
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import { Github, Linkedin, Mail, ChevronRight } from "lucide-react";
 import { useTranslation } from "../lib/i18n";
 
@@ -71,6 +72,40 @@ export default function Hero({
       {/* Decorative circuit glow behind hero */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-primary/10 blur-[120px] -z-10 animate-pulse-glow" />
       <div className="absolute top-1/4 right-0 w-[500px] h-[500px] rounded-full bg-accent/10 blur-[120px] -z-10 animate-pulse-glow" style={{ animationDelay: "2s" }} />
+
+      {/* Chip press decorative stage chips */}
+      <div className="absolute top-20 left-10 w-[200px] h-auto -z-10 opacity-40">
+        <Image
+          src="/assets/risc-v-pipeline/field-notes/fetch.svg"
+          alt="Fetch chip"
+          className="w-full h-auto block"
+          style={{ display: "block" }}
+        />
+      </div>
+      <div className="absolute top-1/3 right-10 w-[200px] h-auto -z-10 opacity-40">
+        <Image
+          src="/assets/risc-v-pipeline/field-notes/decode.svg"
+          alt="Decode chip"
+          className="w-full h-auto block"
+          style={{ display: "block" }}
+        />
+      </div>
+      <div className="absolute bottom-1/4 left-1/3 w-[180px] h-auto -z-10 opacity-40">
+        <Image
+          src="/assets/risc-v-pipeline/field-notes/execute.svg"
+          alt="Execute chip"
+          className="w-full h-auto block"
+          style={{ display: "block" }}
+        />
+      </div>
+      <div className="absolute bottom-20 right-1/5 w-[200px] h-auto -z-10 opacity-40">
+        <Image
+          src="/assets/risc-v-pipeline/field-notes/memory.svg"
+          alt="Memory chip"
+          className="w-full h-auto block"
+          style={{ display: "block" }}
+        />
+      </div>
 
       <div className="flex flex-col items-center justify-center min-h-screen px-6 sm:px-8 relative z-10">
         <div className="text-center max-w-2xl mx-auto overflow-visible">

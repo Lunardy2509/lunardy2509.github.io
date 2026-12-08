@@ -3,6 +3,7 @@
 import React from "react";
 import { Code, Globe, Settings, Microchip, Layers } from "lucide-react";
 import ICWafer3D from "./ICWafer3D";
+import Image from "next/image";
 import { useTranslation } from "../lib/i18n";
 
 type Locale = "en" | "zh-TW";
@@ -74,6 +75,32 @@ export default function About({
                   <span>{chip.label}</span>
                 </div>
               ))}
+            </div>
+
+            {/* Decorative transistor-level cells */}
+            <div className="mt-10 flex flex-wrap justify-center gap-6 opacity-50">
+              <div className="group relative">
+                <Image
+                  src="/assets/cmos-inverter.svg"
+                  alt="CMOS inverter"
+                  className="w-[140px] h-auto block transition-transform duration-500 group-hover:scale-110"
+                  style={{ display: "block" }}
+                />
+                <span className="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">
+                  CMOS Inverter
+                </span>
+              </div>
+              <div className="group relative">
+                <Image
+                  src="/assets/w-2w-dac-ladder.svg"
+                  alt="W-2W DAC ladder"
+                  className="w-[240px] h-auto block transition-transform duration-500 group-hover:scale-105"
+                  style={{ display: "block" }}
+                />
+                <span className="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">
+                  W–2W DAC Ladder
+                </span>
+              </div>
             </div>
           </div>
         </div>

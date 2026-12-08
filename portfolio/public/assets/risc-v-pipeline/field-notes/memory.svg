@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="707 438 238 67" width="238" height="67" role="img" aria-label="Memory stage box">
+  <title>Memory stage box</title>
+  <rect x="711" y="442" width="230" height="59" rx="8" fill="#abd7cc" />
+  <g transform="translate(730 457) scale(0.82)">
+    <path d="M4 3h36v26H4z M11 9h22v14H11z M10 0v-5 M22 0v-5 M34 0v-5 M10 32v5 M22 32v5 M34 32v5" fill="none" stroke="#292348" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+  <text x="794" y="482" fill="#292348" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="800" text-anchor="start">MEM</text>
+</svg>

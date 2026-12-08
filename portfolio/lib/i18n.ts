@@ -57,7 +57,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     contact_deployed: "deployed on",
     contact_github_pages: "GitHub Pages",
     contact_footer: "© 2026 Ferdinand Lunardy",
-    contact_taipei: "Taipei GMT+8",
+    contact_taipei: "Taipei City GMT+8",
     // ORCID
     orcid_label: "ORCID",
     orcid_link: "https://orcid.org/0009-0002-0645-1796",
@@ -82,7 +82,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     about_heading: "透過 IC 設計工程，",
     about_heading_span: "打造無縫體驗",
     about_p1:
-      "我是計算機工程研究生，也是 Apple Developer Academy @ BINUS Tangerang 第 8 期校友。我從事數位 IC 設計、嵌入式系統與 iOS 應用開發。",
+      "我是電子工程系研究生，也是 Apple Developer Academy @ BINUS Tangerang 第 8 期校友。我從事數位 IC 設計、嵌入式系統與 iOS 應用開發。",
     about_p2:
       "我的經驗橫跨數位 IC 設計與類比 IC 設計，源於對整合硬體（如 FPGA 上的 AI 加速器，未來希望涉足 ASIC 設計）的深刻好奇。",
     about_p3:
@@ -100,15 +100,15 @@ export const translations: Record<Locale, Record<string, string>> = {
     projects_embedded: "嵌入式",
     projects_ios: "iOS 專案",
     view_more: "查看更多",
-    code: "程式碼",
-    store: "商店",
-    demo: "示範",
+    code: "Code",
+    store: "App Store",
+    demo: "Demo",
     modal_description: "描述",
     modal_contribution: "貢獻",
     modal_images: "圖片文件",
     modal_no_images: "目前尚無圖片文件。",
     // Contact
-    contact_title: "聯絡我",
+    contact_title: "聯絡方式",
     contact_heading: "讓我們一起合作精彩專案！",
     contact_email: "ferdilunardy@gmail.com",
     contact_built_with: "使用",
@@ -118,7 +118,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     contact_deployed: "部署於",
     contact_github_pages: "GitHub Pages",
     contact_footer: "© 2026 Ferdinand Lunardy",
-    contact_taipei: "台北 GMT+8",
+    contact_taipei: "臺北市 GMT+8",
     // ORCID
     orcid_label: "ORCID",
     orcid_link: "https://orcid.org/0009-0002-0645-1796",

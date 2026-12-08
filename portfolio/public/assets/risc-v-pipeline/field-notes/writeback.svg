@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="707 557 238 67" width="238" height="67" role="img" aria-label="Writeback stage box">
+  <title>Writeback stage box</title>
+  <rect x="711" y="561" width="230" height="59" rx="8" fill="#d8b1d5" />
+  <g transform="translate(730 576) scale(0.82)">
+    <path d="M40 0v18H4 M14 8L4 18l10 10 M0 35h42" fill="none" stroke="#292348" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+  <text x="794" y="601" fill="#292348" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="800" text-anchor="start">WB</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="702 77 448 553" width="448" height="553" role="img" aria-label="Vertical five-stage RISC-V pipeline">
+  <title>Vertical five-stage RISC-V pipeline</title>
+  <path d="M820 138v63m-6 -10 6 10 6 -10" fill="none" stroke="#7340a1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="711" y="85" width="230" height="59" rx="8" fill="#ffc58f" />
+  <g transform="translate(730 100) scale(0.82)">
+    <path d="M0 0h42v32H0z M7 9h26 M7 16h18 M7 23h23" fill="none" stroke="#292348" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+  <text x="794" y="125" fill="#292348" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="800" text-anchor="start">IF</text>
+  <text x="969" y="123" fill="#292348" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" text-anchor="start">Fetch</text>
+  <text x="846" y="180" fill="#7340a1" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="600" text-anchor="start">IF / ID</text>
+  <path d="M820 257v63m-6 -10 6 10 6 -10" fill="none" stroke="#7340a1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="711" y="204" width="230" height="59" rx="8" fill="#bbb5e4" />
+  <g transform="translate(730 219) scale(0.82)">
+    <path d="M0 0h45v8H0z M0 13h45v8H0z M0 26h45v8H0z" fill="none" stroke="#292348" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+  <text x="794" y="244" fill="#292348" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="800" text-anchor="start">ID</text>
+  <text x="969" y="242" fill="#292348" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" text-anchor="start">Decode</text>
+  <text x="846" y="299" fill="#7340a1" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="600" text-anchor="start">ID / EX</text>
+  <path d="M820 376v63m-6 -10 6 10 6 -10" fill="none" stroke="#7340a1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="711" y="323" width="230" height="59" rx="8" fill="#ff9778" />
+  <g transform="translate(730 338) scale(0.82)">
+    <path d="M0 0l14 5 7 9 7-5 15 5-13 22-30-10z" fill="none" stroke="#292348" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+  <text x="794" y="363" fill="#292348" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="800" text-anchor="start">EX</text>
+  <text x="969" y="361" fill="#292348" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" text-anchor="start">Execute</text>
+  <text x="846" y="418" fill="#7340a1" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="600" text-anchor="start">EX / MEM</text>
+  <path d="M820 495v63m-6 -10 6 10 6 -10" fill="none" stroke="#7340a1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="711" y="442" width="230" height="59" rx="8" fill="#abd7cc" />
+  <g transform="translate(730 457) scale(0.82)">
+    <path d="M4 3h36v26H4z M11 9h22v14H11z M10 0v-5 M22 0v-5 M34 0v-5 M10 32v5 M22 32v5 M34 32v5" fill="none" stroke="#292348" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+  <text x="794" y="482" fill="#292348" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="800" text-anchor="start">MEM</text>
+  <text x="969" y="480" fill="#292348" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" text-anchor="start">Memory</text>
+  <text x="846" y="537" fill="#7340a1" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="600" text-anchor="start">MEM / WB</text>
+  <rect x="711" y="561" width="230" height="59" rx="8" fill="#d8b1d5" />
+  <g transform="translate(730 576) scale(0.82)">
+    <path d="M40 0v18H4 M14 8L4 18l10 10 M0 35h42" fill="none" stroke="#292348" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+  <text x="794" y="601" fill="#292348" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="800" text-anchor="start">WB</text>
+  <text x="969" y="599" fill="#292348" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" text-anchor="start">Writeback</text>
+</svg>

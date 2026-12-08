@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="82 297 228 162" width="228" height="162" role="img" aria-label="Fetch chip package">
+  <title>Fetch chip package</title>
+  <path d="M106 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M130 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M154 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M178 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M202 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M226 422l10 -3v28l-10 4z" fill="#8c8274" />
+  <path d="M90 345l148 -39 63 36-148 41z" fill="#f2ae53" />
+  <path d="M90 345l63 38v58l-63-38z" fill="#216766" />
+  <path d="M153 383l148 -41v58l-148 41z" fill="#262c39" />
+  <g transform="translate(176 335) scale(0.66)">
+    <g transform="translate(0 0) scale(1)">
+      <path d="M0 0h42v32H0z M7 9h26 M7 16h18 M7 23h23" fill="none" stroke="#262c39" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+  </g>
+  <text x="170" y="406" fill="#f6ecd5" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" text-anchor="start">IF</text>
+</svg>
