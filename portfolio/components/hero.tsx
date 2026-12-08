@@ -78,6 +78,8 @@ export default function Hero({
         <Image
           src="/assets/risc-v-pipeline/field-notes/fetch.svg"
           alt="Fetch chip"
+          width={238}
+          height={67}
           className="w-full h-auto block"
           style={{ display: "block" }}
         />
@@ -86,6 +88,8 @@ export default function Hero({
         <Image
           src="/assets/risc-v-pipeline/field-notes/decode.svg"
           alt="Decode chip"
+          width={238}
+          height={67}
           className="w-full h-auto block"
           style={{ display: "block" }}
         />
@@ -94,6 +98,8 @@ export default function Hero({
         <Image
           src="/assets/risc-v-pipeline/field-notes/execute.svg"
           alt="Execute chip"
+          width={238}
+          height={67}
           className="w-full h-auto block"
           style={{ display: "block" }}
         />
@@ -102,6 +108,8 @@ export default function Hero({
         <Image
           src="/assets/risc-v-pipeline/field-notes/memory.svg"
           alt="Memory chip"
+          width={238}
+          height={67}
           className="w-full h-auto block"
           style={{ display: "block" }}
         />

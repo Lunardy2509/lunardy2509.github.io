@@ -41,6 +41,8 @@ export default function ChipPressGallery() {
           <Image
             src="/assets/risc-v-pipeline/chip-press/pipeline.svg"
             alt="Five-stage RISC-V pipeline chip press"
+            width={1232}
+            height={201}
             className="w-full h-auto block max-h-[300px] object-contain"
             style={{ display: "block" }}
           />
@@ -65,6 +67,8 @@ export default function ChipPressGallery() {
                   <Image
                     src="/assets/risc-v-pipeline/chip-press/arrow.svg"
                     alt="Data flow arrow"
+                    width={35}
+                    height={24}
                     className="w-10 h-auto block"
                     style={{ display: "block" }}
                   />
@@ -91,6 +95,7 @@ export default function ChipPressGallery() {
                 src={`/assets/risc-v-pipeline/field-notes/${s.stage}.svg`}
                 alt={s.label}
                 className="w-full max-w-[200px] h-auto block mx-auto transition-transform duration-300 group-hover:scale-110"
+                fill
                 style={{ display: "block" }}
               />
               <span className="mt-2 text-xs text-muted-foreground uppercase tracking-wider font-semibold opacity-0 group-hover:opacity-100 transition-opacity">

@@ -144,6 +144,8 @@ function ProjectThumbnail({ project }: { project: Project }) {
         src={project.image}
         alt={`${project.title} layout`}
         className="object-contain w-40 h-40 md:w-48 md:h-48 relative z-10"
+        fill
+        sizes="(max-width: 768px) 100vw, 50vw"
         onError={() => setError(true)}
         style={{ display: "block" }}
       />

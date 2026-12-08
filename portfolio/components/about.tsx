@@ -83,6 +83,8 @@ export default function About({
                 <Image
                   src="/assets/cmos-inverter.svg"
                   alt="CMOS inverter"
+                  width={384}
+                  height={360}
                   className="w-[140px] h-auto block transition-transform duration-500 group-hover:scale-110"
                   style={{ display: "block" }}
                 />
@@ -94,6 +96,8 @@ export default function About({
                 <Image
                   src="/assets/w-2w-dac-ladder.svg"
                   alt="W-2W DAC ladder"
+                  width={800}
+                  height={292}
                   className="w-[240px] h-auto block transition-transform duration-500 group-hover:scale-105"
                   style={{ display: "block" }}
                 />

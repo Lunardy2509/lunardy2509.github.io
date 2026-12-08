@@ -76,6 +76,7 @@ export default function SiliconStudies() {
                   src={study.src}
                   alt={study.title}
                   className="contain h-full w-full max-h-full max-w-full object-contain opacity-80 group-hover:opacity-100 transition-opacity duration-500"
+                  fill
                   style={{ display: "block" }}
                 />
               </div>

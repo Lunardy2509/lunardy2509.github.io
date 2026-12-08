@@ -13,6 +13,8 @@ export default function ArchitectureCover() {
         <Image
           src="/assets/RISC-V-Cover-Chip-Press.svg"
           alt="RISC-V Pipeline Architecture Cover"
+          width={1400}
+          height={800}
           className="w-full h-full object-cover"
           style={{ display: "block" }}
         />
@@ -41,6 +43,7 @@ export default function ArchitectureCover() {
                 src={item.src}
                 alt={item.label}
                 className="w-[200px] h-auto block mx-auto transition-transform duration-500 group-hover:scale-105 opacity-70 group-hover:opacity-100"
+                fill
                 style={{ display: "block" }}
               />
               <span className="mt-2 text-[10px] text-[#262c39]/50 uppercase tracking-wider font-semibold group-hover:text-[#262c39] transition-colors">
