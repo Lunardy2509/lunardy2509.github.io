@@ -2,7 +2,7 @@
   "name": "portfolio",
   "version": "2.0.0",
   "private": true,
-  "description": "Ferdinand Lunardy — IC Design Engineer | Digital & Analog Layouts · Hardware · iOS",
+  "description": "Ferdinand Lunardy | Graduate Student & Computer Engineer · Academic IC, Hardware & iOS Projects",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

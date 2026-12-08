@@ -8,19 +8,35 @@ import React, {
   useCallback,
 } from "react";
 
-type Theme = "light" | "dark";
+export type Theme = "light" | "dark";
 
 interface ThemeContextType {
   theme: Theme;
+  mounted: boolean;
   toggleTheme: () => void;
   setTheme: (theme: Theme) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType>({
   theme: "dark",
+  mounted: false,
   toggleTheme: () => {},
   setTheme: () => {},
 });
+
+function applyThemeToDOM(next: Theme) {
+  if (typeof document === "undefined") return;
+  const root = document.documentElement;
+  root.setAttribute("data-theme", next);
+  root.classList.remove("light", "dark");
+  root.classList.add(next);
+  root.style.colorScheme = next;
+
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute("content", next === "dark" ? "#07090e" : "#f8fafc");
+  }
+}
 
 export function ThemeProvider({
   children,
@@ -32,31 +48,44 @@ export function ThemeProvider({
   const [theme, setThemeState] = useState<Theme>(defaultTheme);
   const [mounted, setMounted] = useState(false);
 
+  // Sync initial theme from DOM/localStorage on mount
+  useEffect(() => {
+    const stored = window.localStorage.getItem("theme");
+    const domTheme = document.documentElement.getAttribute("data-theme");
+    const initial: Theme =
+      stored === "light" || stored === "dark"
+        ? stored
+        : domTheme === "light" || domTheme === "dark"
+        ? domTheme
+        : defaultTheme;
+
+    setThemeState(initial);
+    applyThemeToDOM(initial);
+    setMounted(true);
+  }, [defaultTheme]);
+
+  // Keep DOM and localStorage synced whenever theme changes
+  useEffect(() => {
+    if (!mounted) return;
+    applyThemeToDOM(theme);
+    window.localStorage.setItem("theme", theme);
+  }, [theme, mounted]);
+
   const setTheme = useCallback((next: Theme) => {
     setThemeState(next);
+    applyThemeToDOM(next);
     if (typeof window !== "undefined") {
-      localStorage.setItem("theme", next);
-      document.documentElement.setAttribute("data-theme", next);
+      window.localStorage.setItem("theme", next);
     }
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setThemeState((prev: Theme) => (prev === "light" ? "dark" : "light"));
-  }, []);
-
-  useEffect(() => {
-    setMounted(true);
-    const stored = localStorage.getItem("theme") as Theme | null;
-    const system = window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-    const initial = stored ?? system ?? defaultTheme;
-    setThemeState(initial);
-    document.documentElement.setAttribute("data-theme", initial);
-  }, [defaultTheme]);
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+  }, [theme, setTheme]);
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
+    <ThemeContext.Provider value={{ theme, mounted, toggleTheme, setTheme }}>
       {children}
     </ThemeContext.Provider>
   );

@@ -1,5 +1,10 @@
 // File: components/project-data.ts
-export type ProjectCategory = "ic-digital" | "ic-analog" | "mixed-signal" | "embedded" | "ios";
+export type ProjectCategory =
+  | "ic-digital"
+  | "ic-analog"
+  | "mixed-signal"
+  | "embedded"
+  | "ios";
 
 export type Project = {
   id: string;
@@ -11,213 +16,138 @@ export type Project = {
   image: string;
   previewImg: string | null;
   previewImg2: string | null;
+  previewLabel1?: string;
+  previewLabel2?: string;
   technologies: string[];
   github: string | null;
   appStore: string | null;
   videoDemo: string | null;
   layoutType?: "digital" | "analog" | "mixed-signal";
   processNode?: string;
-  dieSize?: string;
+  metrics?: string;
+  imageBg?: "dark" | "light";
 };
 
 export const projects: Project[] = [
-  /* ================= IC DIGITAL ================= */
+  /* ================= ACADEMIC DIGITAL & ANALOG IC ================= */
   {
-    id: "riscv-core",
+    id: "risc-multicycle-cpu",
     category: "ic-digital",
     layoutType: "digital",
-    processNode: "180 nm",
-    dieSize: "1.2 mm × 1.2 mm",
-    title: "8-bit RISC-V Core",
-    subtitle: "Digital IC Design · RTL to GDSII",
+    processNode: "Spartan-6 FPGA",
+    metrics: "663 Slice LUTs · 264 FFs · 0 Timing Score @ 50 MHz",
+    imageBg: "light",
+    title: "16-Bit RISC Multi-Cycle CPU",
+    subtitle: "FPGA System Design · NTUST Term Project",
     description:
-      "A fully synthesizable 8-bit RISC-V processor core implemented in Verilog, taken through the complete digital ASIC flow — RTL design, synthesis, floorplanning, place & route, clock tree synthesis, and signoff (DRC/LVS clean) — producing a tapeout-ready GDSII layout.",
+      "A multi-cycle 16-bit RISC computer built in Verilog HDL and schematic entry for the Xilinx Spartan-6 FPGA (XC6SLX25T). Features a 6-state Moore controller (IF, ID, EXE, MEM, WB, HALT), an 8x16 register file, a 16-bit ALU with NZVC flags, 256x16 distributed instruction and data memories, and a 25-instruction load/store ISA.",
     contribution:
-      "Designed the RTL pipeline (fetch, decode, execute, write-back) and integrated the RV32I base integer instruction set. Performed logic synthesis with Cadence Genus, physical implementation with Cadence Innovus, and signoff verification (DRC/LVS) in Cadence Virtuoso. Delivered a clean GDSII layout at 180 nm with timing closure at 100 MHz.",
-    image: "/assets/RISC-V-Pipeline.svg",
-    previewImg: "/assets/RISC-V-Pipeline.svg",
-    previewImg2: null,
+      "Migrated the full processor from schematic capture to structural and behavioral Verilog HDL in Xilinx ISE 14.7, reducing Slice LUT usage from 1,370 to 663 across 277 occupied slices with timing score 0 at 50 MHz. Verified 16 module testbenches and 5 full assembly programs, including a 16-word insertion sort in 1,964 cycles, in both behavioral RTL and post-route simulation.",
+    image: "/assets/RISC-CPU-Datapath.png",
+    previewImg: "/assets/preview/RISC-CPU-FSM.png",
+    previewImg2: "/assets/preview/RISC-CPU-Sim.png",
+    previewLabel1: "Multi-Cycle Moore FSM Controller",
+    previewLabel2: "Behavioral & Post-Route Insertion Sort Waveforms",
     technologies: [
       "Verilog HDL",
-      "Cadence Genus",
-      "Cadence Innovus",
-      "Cadence Virtuoso",
-      "DRC / LVS Signoff",
-      "STA (PrimeTime)",
-      "GDSII",
-      "180 nm",
+      "Xilinx ISE 14.7",
+      "Spartan-6 FPGA",
+      "Multi-Cycle FSM",
+      "Datapath Design",
+      "Post-Route Sim",
     ],
-    github: "https://github.com/Lunardy2509/RISC-V-Core",
+    github: null,
     appStore: null,
     videoDemo: null,
   },
   {
-    id: "sram-6t",
-    category: "ic-digital",
-    layoutType: "digital",
-    processNode: "180 nm",
-    dieSize: "0.8 mm × 0.8 mm",
-    title: "6T SRAM Bitcell Array",
-    subtitle: "Digital Memory Layout · Custom Layout",
-    description:
-      "Custom digital layout of a 6-transistor SRAM bitcell and 32×32 array including row/column decoders, sense amplifiers, and write drivers. Layout verified DRC/LVS clean with matched devices for stability and noise margin.",
-    contribution:
-      "Handled the custom physical layout of the 6T bitcell with symmetry-aware device placement, drew the array, decoders, and sense amp in Cadence Virtuoso, and ran DRC/LVS signoff. Optimized for area and matching while meeting design rules.",
-    image: "/assets/IC-SRAM-Array.png",
-    previewImg: "/assets/preview/IC-SRAM-Array-1.png",
-    previewImg2: "/assets/preview/IC-SRAM-Array-2.png",
-    technologies: [
-      "Cadence Virtuoso",
-      "Custom Digital Layout",
-      "DRC / LVS",
-      "Device Matching",
-      "180 nm",
-      "Calibre",
-    ],
-    github: "https://github.com/Lunardy2509/SRAM-6T-Array",
-    appStore: null,
-    videoDemo: null,
-  },
-  {
-    id: "fifo",
-    category: "ic-digital",
-    layoutType: "digital",
-    processNode: "180 nm",
-    dieSize: "0.6 mm × 0.6 mm",
-    title: "Async FIFO with Gray Coding",
-    subtitle: "Digital CDC · Clock Domain Crossing",
-    description:
-      "An asynchronous FIFO implementing safe clock-domain crossing using Gray-coded pointers, synchronizer flops, and metastability-hardened full/empty flag generation. Verified with functional simulation and STA across both clock domains.",
-    contribution:
-      "Authored the Verilog RTL for the dual-clock FIFO, implemented Gray pointer synchronization, and performed CDC verification. Ran synthesis, place & route, and static timing analysis to confirm no setup/hold violations across domains.",
-    image: "/assets/IC-FIFO.png",
-    previewImg: "/assets/preview/IC-FIFO-1.png",
-    previewImg2: "/assets/preview/IC-FIFO-2.png",
-    technologies: [
-      "Verilog HDL",
-      "CDC / Gray Coding",
-      "Cadence Genus",
-      "Cadence Innovus",
-      "STA",
-      "180 nm",
-    ],
-    github: "https://github.com/Lunardy2509/Async-FIFO",
-    appStore: null,
-    videoDemo: null,
-  },
-
-  /* ================= IC ANALOG ================= */
-  {
-    id: "opamp",
+    id: "analog-lab2-opamp",
     category: "ic-analog",
     layoutType: "analog",
-    processNode: "180 nm",
-    dieSize: "0.9 mm × 0.9 mm",
-    title: "Two-Stage CMOS Op-Amp",
-    subtitle: "Analog IC Design · Cadence Virtuoso",
+    processNode: "0.18-µm CMOS",
+    metrics: "79.1–80.7 dB Gain · 61.5°–64.5° PM · 40 nW",
+    imageBg: "dark",
+    title: "40-nW Two-Stage Miller Op-Amp (Lab 2)",
+    subtitle: "Analog IC Design · Subthreshold CMOS Amplifier",
     description:
-      "A two-stage CMOS operational amplifier with Miller compensation, designed and laid out in Cadence Virtuoso at 180 nm. Characterized in Spectre for gain, phase margin, unity-gain bandwidth, slew rate, CMRR, and PSRR with layout parasitics extracted (PEX).",
+      "Subthreshold two-stage Miller-compensated operational amplifier and 3-µA PMOS current source designed in 0.18-µm CMOS (cic018.l) at VDD = 1 V with a 1-pF capacitive load. Also includes an optional positive-feedback telescopic cascode amplifier reaching 110.26 dB gain at 69.83 nW.",
     contribution:
-      "Designed the differential input pair, gain stage, and output stage with compensation capacitor. Drew the full custom analog layout with matched transistors, common-centroid layout, and guard rings. Ran Spectre simulations and post-layout PEX verification to confirm a 62° phase margin and 80 dB DC gain.",
-    image: "/assets/IC-OpAmp.png",
-    previewImg: "/assets/preview/IC-OpAmp-1.png",
-    previewImg2: "/assets/preview/IC-OpAmp-2.png",
+      "Sized the weak-inversion differential pair (~10 nA per branch), beta-multiplier bias (R = 2.2 MΩ), and Miller compensation network (RC = 4.19 MΩ, CC = 1.10 pF) in Cadence Virtuoso and simulated TT, FF, and SS corners in Synopsys HSPICE. Achieved 79.14 to 80.70 dB DC gain, 17.86 to 20.10 kHz GBW, 61.45° to 64.52° phase margin, and 38.66 to 41.50 nW power.",
+    image: "/assets/Analog-Lab2-OpAmp.png",
+    previewImg: "/assets/preview/Analog-Lab2-Bode.png",
+    previewImg2: "/assets/preview/Analog-Lab2-Cascode.png",
+    previewLabel1: "Open-Loop Gain & Phase Bode Plot (TT / FF / SS)",
+    previewLabel2: "Optional Positive-Feedback Telescopic Cascode Schematic",
     technologies: [
       "Cadence Virtuoso",
-      "Spectre",
-      "Custom Analog Layout",
-      "PEX / Parasitic Extraction",
-      "Common-Centroid Layout",
-      "180 nm",
-      "Analog Design",
+      "Synopsys HSPICE",
+      "0.18-µm CMOS",
+      "Subthreshold Bias",
+      "Miller Compensation",
+      "Corner Analysis",
     ],
-    github: "https://github.com/Lunardy2509/CMOS-OpAmp",
+    github: null,
     appStore: null,
     videoDemo: null,
   },
   {
-    id: "bandgap",
+    id: "analog-lab3-vref",
     category: "ic-analog",
     layoutType: "analog",
-    processNode: "180 nm",
-    dieSize: "0.7 mm × 0.7 mm",
-    title: "CMOS Bandgap Reference",
-    subtitle: "Analog Voltage Reference · PTAT & CTAT",
+    processNode: "0.18-µm CMOS",
+    metrics: "44.4 nW · 62.2 ppm/°C (TT) · 65.2 dB PSRR",
+    imageBg: "dark",
+    title: "44-nW Subthreshold Voltage Reference (Lab 3)",
+    subtitle: "Analog IC Design · Self-Biased CMOS Reference",
     description:
-      "A curvature-corrected CMOS bandgap voltage reference generating a stable 1.2 V reference over temperature. Combines PTAT and CTAT currents, trimmed for low temperature coefficient, with full custom analog layout and Monte Carlo mismatch analysis.",
+      "Self-biased subthreshold voltage reference in 0.18-µm CMOS at VDD = 1 V generating a 159.6-mV output from the VGS difference between thick-oxide (N_33) and thin-oxide (N_18) NMOS devices, equalized by the Lab 2 two-stage op-amp.",
     contribution:
-      "Designed the PTAT/CTAT core and startup circuit, performed transistor sizing for low TC, and executed Monte Carlo and corner simulations in Spectre. Created the matched device layout (common-centroid resistors and transistors) and verified DRC/LVS clean.",
-    image: "/assets/IC-Bandgap.png",
-    previewImg: "/assets/preview/IC-Bandgap-1.png",
-    previewImg2: "/assets/preview/IC-Bandgap-2.png",
+      "Built the closed-loop reference in Cadence Virtuoso and verified temperature sweeps (-20 °C to 120 °C) and AC PSRR across TT, FF, and SS corners in Synopsys HSPICE. Achieved 44.38 nW at 25 °C TT (39.19 to 72.32 nW worst case), 55.09 to 72.68 dB PSRR at 100 Hz, and temperature coefficients of 62.22 ppm/°C (TT) and 86.34 ppm/°C (FF).",
+    image: "/assets/Analog-Lab3-Vref.png",
+    previewImg: "/assets/preview/Analog-Lab3-Temp.png",
+    previewImg2: "/assets/preview/Analog-Lab3-PSRR.png",
+    previewLabel1: "VOUT vs. Temperature (-20 °C to 120 °C, TT)",
+    previewLabel2: "PSRR Frequency Response Across TT / FF / SS",
     technologies: [
       "Cadence Virtuoso",
-      "Spectre",
-      "Monte Carlo Analysis",
-      "Corner Simulation",
-      "Custom Analog Layout",
-      "180 nm",
+      "Synopsys HSPICE",
+      "0.18-µm CMOS",
       "Voltage Reference",
+      "PSRR Analysis",
+      "Temp Compensation",
     ],
-    github: "https://github.com/Lunardy2509/Bandgap-Reference",
+    github: null,
     appStore: null,
     videoDemo: null,
   },
   {
-    id: "ldo",
-    category: "ic-analog",
-    layoutType: "analog",
-    processNode: "180 nm",
-    dieSize: "0.85 mm × 0.85 mm",
-    title: "Low-Dropout Regulator (LDO)",
-    subtitle: "Analog Power Management · PMOS Pass Element",
-    description:
-      "A CMOS low-dropout regulator with a PMOS pass transistor, error amplifier, and internal compensation. Stable across load and line transients with over-current protection, laid out and verified at 180 nm.",
-    contribution:
-      "Sized the PMOS pass element and error amplifier, designed internal compensation for stability across load range, and added over-current protection. Completed custom layout, DRC/LVS signoff, and load/line transient simulation in Spectre.",
-    image: "/assets/IC-LDO.png",
-    previewImg: "/assets/preview/IC-LDO-1.png",
-    previewImg2: "/assets/preview/IC-LDO-2.png",
-    technologies: [
-      "Cadence Virtuoso",
-      "Spectre",
-      "LDO Design",
-      "Custom Analog Layout",
-      "Stability Analysis",
-      "180 nm",
-      "Power Management",
-    ],
-    github: "https://github.com/Lunardy2509/CMOS-LDO",
-    appStore: null,
-    videoDemo: null,
-  },
-
-  /* ================= MIXED-SIGNAL ================= */
-  {
-    id: "pll",
+    id: "analog-lab4-dac",
     category: "mixed-signal",
     layoutType: "mixed-signal",
-    processNode: "180 nm",
-    dieSize: "1.4 mm × 1.4 mm",
-    title: "CMOS PLL Frequency Synthesizer",
-    subtitle: "Mixed-Signal IC · Clock Generation",
+    processNode: "0.18-µm CMOS",
+    metrics: "ENOB 3.94–4.00 bits · |INL| ≤ 0.116 LSB · 100 MS/s",
+    imageBg: "dark",
+    title: "4-Bit W-2W Current-Steering DAC (Lab 4)",
+    subtitle: "Analog IC Design · 100 MS/s CMOS Data Converter",
     description:
-      "A phase-locked loop frequency synthesizer with PFD, charge pump, loop filter, VCO, and frequency divider. Designed for clock generation with simulated phase noise and lock time, verified through mixed-signal simulation and layout signoff.",
+      "4-bit binary-weighted W-2W current-steering DAC in 0.18-µm CMOS at VDD = 1.8 V with an 80-µA reference current (ILSB = 5 µA) driving 10-kΩ differential loads, validated across all 9 PVT corners (TT/FF/SS at -40, 27, and 125 °C).",
     contribution:
-      "Architected the PLL blocks, sized the charge pump and VCO for target phase noise, simulated loop dynamics and lock behavior, and produced the mixed-signal custom layout with digital/analog partitioning and DRC/LVS signoff.",
-    image: "/assets/IC-PLL.png",
-    previewImg: "/assets/preview/IC-PLL-1.png",
-    previewImg2: "/assets/preview/IC-PLL-2.png",
+      "Designed the W-2W MOS current-division ladder, minimum-length complementary switch drivers, and trimmed MSB source (M0 = 1.78 µm) in Cadence Virtuoso. Characterized static and dynamic metrics in Spectre ADE Assembler, ViVA, and HSPICE: 1.443 to 1.526 V differential swing, peak |INL| <= 0.116 LSB, peak |DNL| <= 0.204 LSB, and 3.936 to 3.996-bit ENOB for a 49.902-MHz sine at 100 MS/s.",
+    image: "/assets/Analog-Lab4-DAC.png",
+    previewImg: "/assets/preview/Analog-Lab4-Static.png",
+    previewImg2: "/assets/preview/Analog-Lab4-Dynamic.png",
+    previewLabel1: "9-Corner Static Staircase, INL & DNL (ViVA)",
+    previewLabel2: "Dynamic 49.902-MHz Sine Waveforms (TT / SS / FF)",
     technologies: [
       "Cadence Virtuoso",
-      "SpectreRF",
-      "PLL Design",
-      "VCO / Charge Pump",
-      "Mixed-Signal Layout",
-      "180 nm",
-      "Clock Generation",
+      "Spectre ADE",
+      "ViVA",
+      "HSPICE",
+      "Verilog-A",
+      "0.18-µm CMOS",
+      "W-2W Ladder",
     ],
-    github: "https://github.com/Lunardy2509/CMOS-PLL",
+    github: null,
     appStore: null,
     videoDemo: null,
   },
@@ -261,7 +191,13 @@ export const projects: Project[] = [
     image: "/assets/SCARA-5-DOF-Robot-Arm.png",
     previewImg: "/assets/preview/SCARA-5-DOF-1.jpeg",
     previewImg2: "/assets/preview/SCARA-5-DOF-2.jpeg",
-    technologies: ["Arduino", "Servo", "AccelStepper", "SoftwareSerial", "Kinematics"],
+    technologies: [
+      "Arduino",
+      "Servo",
+      "AccelStepper",
+      "SoftwareSerial",
+      "Kinematics",
+    ],
     github: "https://github.com/Lunardy2509/SCARA_5_DOF_Robot",
     appStore: null,
     videoDemo: null,
@@ -281,7 +217,8 @@ export const projects: Project[] = [
     technologies: ["ESP8266", "DHT", "ACS712", "PubSubClient", "MQTT"],
     github: "https://github.com/Lunardy2509/IoT-Power-Meter",
     appStore: null,
-    videoDemo: "https://pub-85d0ec51a60d4cf7af7ca82e669483bf.r2.dev/IoT-Power-Meter-Demo.mp4",
+    videoDemo:
+      "https://pub-85d0ec51a60d4cf7af7ca82e669483bf.r2.dev/IoT-Power-Meter-Demo.mp4",
   },
   {
     id: "arduino-multimeter",
@@ -298,7 +235,8 @@ export const projects: Project[] = [
     technologies: ["Arduino", "ACS712", "LiquidCrystal", "Wire", "Solar PV"],
     github: "https://github.com/Lunardy2509/arduino_multimeter",
     appStore: null,
-    videoDemo: "https://pub-85d0ec51a60d4cf7af7ca82e669483bf.r2.dev/arduino-multimeter-Demo.mp4",
+    videoDemo:
+      "https://pub-85d0ec51a60d4cf7af7ca82e669483bf.r2.dev/arduino-multimeter-Demo.mp4",
   },
   {
     id: "arduino-robot-arm",
@@ -315,7 +253,8 @@ export const projects: Project[] = [
     technologies: ["Arduino", "Servo", "Joystick", "Potentiometer"],
     github: "https://github.com/Lunardy2509/arduino_robot_arm",
     appStore: null,
-    videoDemo: "https://pub-85d0ec51a60d4cf7af7ca82e669483bf.r2.dev/arduino-robot-arm-Demo.mp4",
+    videoDemo:
+      "https://pub-85d0ec51a60d4cf7af7ca82e669483bf.r2.dev/arduino-robot-arm-Demo.mp4",
   },
 
   /* ================= iOS PROJECTS ================= */
@@ -331,7 +270,16 @@ export const projects: Project[] = [
     image: "/assets/BSDGo-App-Icon.png",
     previewImg: "/assets/preview/BSDGo-1.png",
     previewImg2: "/assets/preview/BSDGo-2.png",
-    technologies: ["SwiftUI", "UIKit", "Firebase", "MVVM", "CoreLocation", "MapKit", "WidgetKit", "ActivityKit"],
+    technologies: [
+      "SwiftUI",
+      "UIKit",
+      "Firebase",
+      "MVVM",
+      "CoreLocation",
+      "MapKit",
+      "WidgetKit",
+      "ActivityKit",
+    ],
     github: "https://github.com/Lunardy2509/BSDGo",
     appStore: "https://apps.apple.com/id/app/bsdgo/id6747796706",
     videoDemo: null,
@@ -348,7 +296,15 @@ export const projects: Project[] = [
     image: "/assets/Ripely-App-Icon.png",
     previewImg: "/assets/preview/Ripely-1.png",
     previewImg2: "/assets/preview/Ripely-2.png",
-    technologies: ["SwiftUI", "UIKit", "MVVM", "CoreML", "Vision", "PhotosUI", "AVFoundation"],
+    technologies: [
+      "SwiftUI",
+      "UIKit",
+      "MVVM",
+      "CoreML",
+      "Vision",
+      "PhotosUI",
+      "AVFoundation",
+    ],
     github: "https://github.com/Lunardy2509/Ripely",
     appStore: "https://apps.apple.com/id/app/ripely/id6747743774",
     videoDemo: null,
@@ -359,7 +315,7 @@ export const projects: Project[] = [
     title: "Logic Lab Circuit",
     subtitle: "iOS App · Digital Logic Simulator",
     description:
-      "An interactive iOS app helping computer engineering learners visualize digital logic — real-time simulation of AND/OR/NOT/XOR gates, Full Adder and Full Subtractor circuits, now on the App Store.",
+      "An interactive iOS app helping computer engineering learners visualize digital logic with real-time simulation of AND/OR/NOT/XOR gates, Full Adder, and Full Subtractor circuits, published on the App Store.",
     contribution:
       "Solo developer building the sandbox logic simulator in SwiftUI (TCA Architecture), managing the full lifecycle from concept and UX to App Store launch.",
     image: "/assets/LLC-App-Icon.png",
@@ -376,13 +332,23 @@ export const projects: Project[] = [
     title: "Kimo",
     subtitle: "iPadOS App · Parent-Child Emotional Learning",
     description:
-      "An interactive iPadOS storytelling app helping parents and children explore feelings together using the Yale RULER Framework, with immersive story modules, breathing exercises, and trilingual localization.",
+      "An interactive iPadOS storytelling app helping parents and children explore feelings together using the Yale RULER Framework, with story modules, breathing exercises, and trilingual localization.",
     contribution:
       "Product Manager Tech engineering the Breathing Module and Entry Page with reusable UI components, Rive/Lottie animations, AVFoundation, and localization (EN/ID/ZH).",
     image: "/assets/Kimo-App-Icon.png",
     previewImg: "/assets/preview/Kimo-1.png",
     previewImg2: "/assets/preview/Kimo-2.png",
-    technologies: ["SwiftUI", "UIKit", "MVVM", "Combine", "AVFoundation", "CoreGraphics", "RiveRuntime", "Lottie-iOS", "Localization"],
+    technologies: [
+      "SwiftUI",
+      "UIKit",
+      "MVVM",
+      "Combine",
+      "AVFoundation",
+      "CoreGraphics",
+      "RiveRuntime",
+      "Lottie-iOS",
+      "Localization",
+    ],
     github: "https://github.com/Lunardy2509/feelwithkimo-ios",
     appStore: "https://apps.apple.com/id/app/kimo/id6755032245",
     videoDemo: null,
@@ -395,41 +361,53 @@ export const projects: Project[] = [
     description:
       "A proof-of-concept iOS app simplifying group trip planning with collaborative forms and customizable activity packages, built in a three-week sprint using UIKit and CoreData.",
     contribution:
-      "IC Tech Lead guiding architecture, SwiftLint standards, Jira backlog, and mentoring on debugging/Git. Integrated SwiftUI with UIKit via UIHostingController and introduced unit testing.",
+      "Tech Lead guiding architecture, SwiftLint standards, Jira backlog, and mentoring on debugging and Git. Integrated SwiftUI with UIKit via UIHostingController and introduced unit testing.",
     image: "/assets/CocoLemon-App-Icon.png",
     previewImg: "/assets/preview/CocoLemon-1.jpeg",
     previewImg2: "/assets/preview/CocoLemon-2.jpeg",
-    technologies: ["UIKit", "SwiftUI", "Objective-C", "CoreData", "CloudKit", "UIHostingController", "MVC", "Swift Testing", "Jira"],
+    technologies: [
+      "UIKit",
+      "SwiftUI",
+      "Objective-C",
+      "CoreData",
+      "CloudKit",
+      "UIHostingController",
+      "MVC",
+      "Swift Testing",
+      "Jira",
+    ],
     github: "https://github.com/Lunardy2509/C8S2-ISC-CocoLemon",
     appStore: null,
-    videoDemo: "https://pub-85d0ec51a60d4cf7af7ca82e669483bf.r2.dev/CocoLemon-Video-Demo.MP4",
+    videoDemo:
+      "https://pub-85d0ec51a60d4cf7af7ca82e669483bf.r2.dev/CocoLemon-Video-Demo.MP4",
   },
 ];
 
 export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
-  "ic-digital": "IC Digital",
-  "ic-analog": "IC Analog",
+  "ic-digital": "Digital FPGA",
+  "ic-analog": "Analog IC",
   "mixed-signal": "Mixed-Signal",
   embedded: "Embedded",
   ios: "iOS",
 };
 
 export const CATEGORY_COLORS: Record<ProjectCategory, string> = {
-  "ic-digital": "text-primary border-primary/20 bg-primary/5",
-  "ic-analog": "text-accent border-accent/20 bg-accent/5",
-  "mixed-signal": "text-pink-500 border-pink-500/20 bg-pink-500/5",
-  embedded: "text-indigo-500 border-indigo-500/20 bg-indigo-500/5",
-  ios: "text-blue-500 border-blue-500/20 bg-blue-500/5",
+  "ic-digital": "text-primary border-primary/30 bg-primary/10",
+  "ic-analog": "text-accent border-accent/30 bg-accent/10",
+  "mixed-signal": "text-pink-600 dark:text-pink-400 border-pink-500/30 bg-pink-500/10",
+  embedded: "text-indigo-600 dark:text-indigo-400 border-indigo-500/30 bg-indigo-500/10",
+  ios: "text-sky-600 dark:text-sky-400 border-sky-500/30 bg-sky-500/10",
 };
 
-export const HARDWARE_PROJECTS = projects.filter((p) => p.category === "embedded");
-
-export const IOS_PROJECTS = projects.filter((p) => p.category === "ios");
-
-export const IC_DESIGN_PROJECTS = projects.filter(
+export const ACADEMIC_IC_PROJECTS = projects.filter(
   (p) =>
     p.category === "ic-digital" ||
     p.category === "ic-analog" ||
     p.category === "mixed-signal"
 );
 
+export const HARDWARE_PROJECTS = projects.filter(
+  (p) => p.category === "embedded"
+);
+
+export const IOS_PROJECTS = projects.filter((p) => p.category === "ios");

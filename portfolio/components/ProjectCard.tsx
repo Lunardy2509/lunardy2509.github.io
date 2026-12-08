@@ -1,81 +1,90 @@
 // File: components/ProjectCard.tsx
 "use client";
 import { useState } from "react";
-import { Github, ExternalLink, AppleIcon, PlayCircle } from "lucide-react";
+import { Github, ExternalLink, Smartphone, PlayCircle } from "lucide-react";
 import Image from "next/image";
-import { useTranslation } from "../lib/i18n";
 import { Project, CATEGORY_LABELS, CATEGORY_COLORS } from "./project-data";
-
-type Locale = "en" | "zh-TW";
 
 interface ProjectCardProps {
   project: Project;
   index: number;
   t: (key: string) => string;
-  onSelect: (project: Project) => void;
-  setActiveModal: (modal: "details" | "video" | null) => void;
+  onOpenModal: (project: Project, modal: "details" | "video") => void;
 }
 
 export default function ProjectCard({
   project,
   index,
   t,
-  onSelect,
-  setActiveModal,
+  onOpenModal,
 }: ProjectCardProps) {
   return (
-    <div
-      className={`group relative flex flex-col h-full rounded-3xl overflow-hidden border border-border bg-card hover:border-primary/50 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20`}
-      style={{ transitionDelay: `${index * 100}ms` }}
+    <article
+      className="group relative flex flex-col h-full rounded-3xl overflow-hidden border border-border bg-card hover:border-primary/50 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-primary/15"
+      style={{ transitionDelay: `${Math.min(index * 60, 240)}ms` }}
     >
-      <ProjectThumbnail project={project} />
+      <div
+        onClick={() => onOpenModal(project, "details")}
+        className="cursor-pointer"
+      >
+        <ProjectThumbnail project={project} />
+      </div>
 
-      <div className="p-6 flex flex-col justify-between h-full">
+      <div className="p-6 flex flex-col justify-between flex-1">
         <div>
-          <div className="flex items-center gap-2 mb-3">
+          <div className="flex flex-wrap items-center gap-2 mb-3">
             <span
-              className={`px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase ${CATEGORY_COLORS[project.category]}`}
+              className={`px-2.5 py-0.5 rounded-full border text-[10px] font-bold tracking-wider uppercase ${CATEGORY_COLORS[project.category]}`}
             >
               {CATEGORY_LABELS[project.category]}
             </span>
             {project.layoutType && (
-              <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold border border-border/50 px-2 py-0.5 rounded">
+              <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold border border-border/70 px-2.5 py-0.5 rounded-full">
                 {project.layoutType}
               </span>
             )}
           </div>
-          <h3 className="text-xl font-light text-foreground mb-3 tracking-tight group-hover:text-primary transition-colors">
+
+          <h4 className="text-xl font-medium text-foreground mb-1.5 tracking-tight group-hover:text-primary transition-colors">
             {project.title}
-          </h3>
-          <p className="text-sm text-muted-foreground line-clamp-3 leading-relaxed mb-6">
+          </h4>
+          <p className="text-xs text-muted-foreground/90 mb-3 font-medium">
+            {project.subtitle}
+          </p>
+
+          {project.metrics && (
+            <div className="mb-3 px-3 py-1.5 rounded-xl bg-secondary/50 border border-border/60 text-xs font-mono text-primary">
+              {project.metrics}
+            </div>
+          )}
+
+          <p className="text-sm text-muted-foreground line-clamp-3 leading-relaxed mb-5">
             {project.description}
           </p>
-          <div className="flex flex-wrap gap-2 mb-6">
+
+          <div className="flex flex-wrap gap-1.5 mb-5">
             {project.technologies.slice(0, 5).map((tech, i) => (
               <span
                 key={i}
-                className="px-2.5 py-1 rounded-full border border-border bg-secondary/30 text-[11px] text-muted-foreground font-medium"
+                className="px-2.5 py-1 rounded-full border border-border bg-secondary/40 text-[11px] text-muted-foreground font-medium"
               >
                 {tech}
               </span>
             ))}
             {project.technologies.length > 5 && (
-              <span className="px-2.5 py-1 rounded-full border border-border bg-secondary/30 text-[11px] text-muted-foreground font-medium">
+              <span className="px-2.5 py-1 rounded-full border border-border bg-secondary/40 text-[11px] text-muted-foreground font-medium">
                 +{project.technologies.length - 5}
               </span>
             )}
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2 mt-auto pt-4">
+        <div className="flex flex-wrap gap-2 mt-auto pt-3 border-t border-border/50">
           <button
-            onClick={() => {
-              onSelect(project);
-              setActiveModal("details");
-            }}
-            className="flex items-center px-4 py-2 rounded-full border border-border bg-card text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors"
+            onClick={() => onOpenModal(project, "details")}
+            className="flex items-center px-4 py-2 rounded-full border border-border bg-secondary/40 text-foreground text-xs sm:text-sm font-medium hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors cursor-pointer"
           >
-            <ExternalLink className="w-4 h-4 mr-2" />
+            <ExternalLink className="w-3.5 h-3.5 mr-1.5" />
             {t("view_more")}
           </button>
           {project.github && (
@@ -83,9 +92,9 @@ export default function ProjectCard({
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center px-4 py-2 rounded-full border border-border bg-card text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors"
+              className="flex items-center px-4 py-2 rounded-full border border-border bg-card text-foreground text-xs sm:text-sm font-medium hover:bg-secondary transition-colors"
             >
-              <Github className="w-4 h-4 mr-2" />
+              <Github className="w-3.5 h-3.5 mr-1.5" />
               {t("code")}
             </a>
           )}
@@ -94,43 +103,51 @@ export default function ProjectCard({
               href={project.appStore}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center px-4 py-2 rounded-full bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition-colors"
+              className="flex items-center px-4 py-2 rounded-full bg-blue-600 text-white text-xs sm:text-sm font-medium hover:bg-blue-700 transition-colors"
             >
-              <AppleIcon className="w-4 h-4 mr-2" />
+              <Smartphone className="w-3.5 h-3.5 mr-1.5" />
               {t("store")}
             </a>
           )}
           {project.videoDemo && project.videoDemo !== "#" && (
             <button
-              onClick={() => {
-                onSelect(project);
-                setActiveModal("video");
-              }}
-              className="flex items-center px-4 py-2 rounded-full bg-red-600 text-white text-sm font-medium hover:bg-red-700 transition-colors"
+              onClick={() => onOpenModal(project, "video")}
+              className="flex items-center px-4 py-2 rounded-full bg-red-600 text-white text-xs sm:text-sm font-medium hover:bg-red-700 transition-colors cursor-pointer"
             >
-              <PlayCircle className="w-4 h-4 mr-2" />
+              <PlayCircle className="w-3.5 h-3.5 mr-1.5" />
               {t("demo")}
             </button>
           )}
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 
 function ProjectThumbnail({ project }: { project: Project }) {
   const [error, setError] = useState(false);
 
+  const isAcademicSchematic =
+    project.category === "ic-digital" ||
+    project.category === "ic-analog" ||
+    project.category === "mixed-signal";
+
+  const bgClass =
+    project.imageBg === "dark"
+      ? "bg-[#04060a]"
+      : project.imageBg === "light"
+      ? "bg-white"
+      : "bg-secondary/40";
+
   if (error) {
     return (
-      <div className="relative flex items-center justify-center w-full h-64 rounded-2xl overflow-hidden bg-secondary/50 border border-border/50">
-        <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-accent/20 animate-pulse" />
+      <div className="relative flex items-center justify-center w-full h-56 overflow-hidden bg-secondary/50 border-b border-border/50">
         <div className="relative z-10 flex flex-col items-center gap-2">
-          <div className="w-16 h-16 rounded-xl border border-border flex items-center justify-center text-primary/40">
+          <div className="w-12 h-12 rounded-xl border border-border flex items-center justify-center text-primary/50">
             <MicrochipIcon />
           </div>
           <span className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
-            No image available
+            No preview
           </span>
         </div>
       </div>
@@ -138,19 +155,25 @@ function ProjectThumbnail({ project }: { project: Project }) {
   }
 
   return (
-    <div className="relative flex items-center justify-center w-full h-64 rounded-2xl overflow-hidden bg-secondary/50 border border-border/50">
-      <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-accent/10 animate-pulse" />
-      <Image
-        src={project.image}
-        alt={`${project.title} layout`}
-        className="object-contain w-40 h-40 md:w-48 md:h-48 relative z-10"
-        fill
-        sizes="(max-width: 768px) 100vw, 50vw"
-        onError={() => setError(true)}
-        style={{ display: "block" }}
-      />
+    <div
+      className={`relative flex items-center justify-center w-full h-60 overflow-hidden border-b border-border/60 ${bgClass}`}
+    >
+      <div className="relative w-full h-full p-4 flex items-center justify-center">
+        <Image
+          src={project.image}
+          alt={project.title}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className={
+            isAcademicSchematic
+              ? "object-contain p-3 transition-transform duration-500 group-hover:scale-[1.03]"
+              : "object-contain p-6 transition-transform duration-500 group-hover:scale-105"
+          }
+          onError={() => setError(true)}
+        />
+      </div>
       {project.processNode && (
-        <span className="absolute bottom-2 left-2 z-20 px-2 py-1 rounded text-[10px] font-bold text-white drop-shadow">
+        <span className="absolute bottom-3 left-3 z-20 px-2.5 py-1 rounded-full bg-background/85 backdrop-blur-md border border-border text-[10px] font-bold tracking-wide text-primary shadow-sm">
           {project.processNode}
         </span>
       )}
