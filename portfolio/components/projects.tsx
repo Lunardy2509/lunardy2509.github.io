@@ -49,6 +49,7 @@ const SECTIONS: Array<{
 
 export default function Projects({
   t,
+  locale,
 }: {
   t: (key: string) => string;
   locale: Locale;
@@ -118,6 +119,7 @@ export default function Projects({
                     key={project.id}
                     project={project}
                     index={index}
+                    locale={locale}
                     t={t}
                     onOpenModal={handleOpenModal}
                   />
@@ -146,6 +148,7 @@ export default function Projects({
         setSelectedProject={setSelectedProject}
         setActiveModal={setActiveModal}
         setIsDetailClosing={setIsDetailClosing}
+        locale={locale}
         t={t}
       />
     </section>

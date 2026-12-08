@@ -3,7 +3,14 @@
 import { useEffect } from "react";
 import { X, Github, Smartphone, PlayCircle } from "lucide-react";
 import Image from "next/image";
-import { Project, CATEGORY_LABELS, CATEGORY_COLORS } from "./project-data";
+import {
+  Project,
+  CATEGORY_LABELS,
+  CATEGORY_COLORS,
+  LAYOUT_TYPE_LABELS,
+  getLocalizedProject,
+} from "./project-data";
+import type { Locale } from "../lib/i18n";
 
 interface ProjectDetailModalProps {
   selectedProject: Project | null;
@@ -12,6 +19,7 @@ interface ProjectDetailModalProps {
   setSelectedProject: (p: Project | null) => void;
   setActiveModal: (v: "details" | "video" | null) => void;
   setIsDetailClosing: (v: boolean) => void;
+  locale: Locale;
   t: (key: string) => string;
 }
 
@@ -22,6 +30,7 @@ export default function ProjectDetailModal({
   setSelectedProject,
   setActiveModal,
   setIsDetailClosing,
+  locale,
   t,
 }: ProjectDetailModalProps) {
   const handleClose = () => {
@@ -45,6 +54,8 @@ export default function ProjectDetailModal({
   if (!selectedProject || activeModal !== "details") {
     return null;
   }
+
+  const localized = getLocalizedProject(selectedProject, locale);
 
   const isAcademicSchematic =
     selectedProject.category === "ic-digital" ||
@@ -100,7 +111,7 @@ export default function ProjectDetailModal({
               className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-6 overflow-hidden select-none"
             >
               <span className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-[0.95] text-center text-foreground/[0.15] dark:text-foreground/[0.18] max-w-full break-words">
-                {selectedProject.title}
+                {localized.title}
               </span>
             </div>
 
@@ -114,7 +125,7 @@ export default function ProjectDetailModal({
             >
               <Image
                 src={selectedProject.image}
-                alt={selectedProject.title}
+                alt={localized.title}
                 fill
                 sizes="(max-width: 640px) 80vw, 440px"
                 className={
@@ -133,24 +144,24 @@ export default function ProjectDetailModal({
                 <span
                   className={`px-2.5 py-0.5 rounded-full border text-[10px] font-bold tracking-wider uppercase ${CATEGORY_COLORS[selectedProject.category]}`}
                 >
-                  {CATEGORY_LABELS[selectedProject.category]}
+                  {CATEGORY_LABELS[selectedProject.category][locale]}
                 </span>
                 {selectedProject.layoutType && (
                   <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold border border-border px-2.5 py-0.5 rounded-full">
-                    {selectedProject.layoutType}
+                    {LAYOUT_TYPE_LABELS[selectedProject.layoutType][locale]}
                   </span>
                 )}
               </div>
               <h3 className="text-2xl sm:text-3xl font-medium text-foreground mb-1 tracking-tight">
-                {selectedProject.title}
+                {localized.title}
               </h3>
               <p className="text-sm text-muted-foreground">
-                {selectedProject.subtitle}
+                {localized.subtitle}
               </p>
             </div>
 
             {/* Platform / Key Results */}
-            {(selectedProject.processNode || selectedProject.metrics) && (
+            {(selectedProject.processNode || localized.metrics) && (
               <div className="grid sm:grid-cols-2 gap-4 bg-secondary/40 rounded-2xl p-4 border border-border">
                 {selectedProject.processNode && (
                   <div className="flex flex-col gap-1">
@@ -162,13 +173,13 @@ export default function ProjectDetailModal({
                     </span>
                   </div>
                 )}
-                {selectedProject.metrics && (
+                {localized.metrics && (
                   <div className="flex flex-col gap-1">
                     <span className="text-xs text-muted-foreground uppercase tracking-wider">
                       {t("modal_metrics")}
                     </span>
                     <span className="text-sm text-primary font-mono font-medium">
-                      {selectedProject.metrics}
+                      {localized.metrics}
                     </span>
                   </div>
                 )}
@@ -181,7 +192,7 @@ export default function ProjectDetailModal({
                 {t("modal_description")}
               </h4>
               <p className="text-muted-foreground leading-relaxed text-justify">
-                {selectedProject.description}
+                {localized.description}
               </p>
             </div>
 
@@ -191,7 +202,7 @@ export default function ProjectDetailModal({
                 {t("modal_contribution")}
               </h4>
               <p className="text-muted-foreground leading-relaxed text-justify">
-                {selectedProject.contribution}
+                {localized.contribution}
               </p>
             </div>
 

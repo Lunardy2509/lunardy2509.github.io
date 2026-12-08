@@ -3,11 +3,19 @@
 import { useState } from "react";
 import { Github, ExternalLink, Smartphone, PlayCircle } from "lucide-react";
 import Image from "next/image";
-import { Project, CATEGORY_LABELS, CATEGORY_COLORS } from "./project-data";
+import {
+  Project,
+  CATEGORY_LABELS,
+  CATEGORY_COLORS,
+  LAYOUT_TYPE_LABELS,
+  getLocalizedProject,
+} from "./project-data";
+import type { Locale } from "../lib/i18n";
 
 interface ProjectCardProps {
   project: Project;
   index: number;
+  locale: Locale;
   t: (key: string) => string;
   onOpenModal: (project: Project, modal: "details" | "video") => void;
 }
@@ -15,9 +23,12 @@ interface ProjectCardProps {
 export default function ProjectCard({
   project,
   index,
+  locale,
   t,
   onOpenModal,
 }: ProjectCardProps) {
+  const localized = getLocalizedProject(project, locale);
+
   return (
     <article
       className="group relative flex flex-col h-full rounded-3xl overflow-hidden border border-border bg-card hover:border-primary/50 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-primary/15"
@@ -36,30 +47,30 @@ export default function ProjectCard({
             <span
               className={`px-2.5 py-0.5 rounded-full border text-[10px] font-bold tracking-wider uppercase ${CATEGORY_COLORS[project.category]}`}
             >
-              {CATEGORY_LABELS[project.category]}
+              {CATEGORY_LABELS[project.category][locale]}
             </span>
             {project.layoutType && (
               <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold border border-border/70 px-2.5 py-0.5 rounded-full">
-                {project.layoutType}
+                {LAYOUT_TYPE_LABELS[project.layoutType][locale]}
               </span>
             )}
           </div>
 
           <h4 className="text-xl font-medium text-foreground mb-1.5 tracking-tight group-hover:text-primary transition-colors">
-            {project.title}
+            {localized.title}
           </h4>
           <p className="text-xs text-muted-foreground/90 mb-3 font-medium">
-            {project.subtitle}
+            {localized.subtitle}
           </p>
 
-          {project.metrics && (
+          {localized.metrics && (
             <div className="mb-3 px-3 py-1.5 rounded-xl bg-secondary/50 border border-border/60 text-xs font-mono text-primary">
-              {project.metrics}
+              {localized.metrics}
             </div>
           )}
 
           <p className="text-sm text-muted-foreground line-clamp-3 leading-relaxed mb-5">
-            {project.description}
+            {localized.description}
           </p>
 
           <div className="flex flex-wrap gap-1.5 mb-5">

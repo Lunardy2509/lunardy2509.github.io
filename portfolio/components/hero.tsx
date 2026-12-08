@@ -69,11 +69,10 @@ export default function Hero({
 }) {
   const role1 = t("hero_role_1");
   const role2 = t("hero_role_2");
-  const role3 = t("hero_role_3");
 
   const typingTexts = useMemo(
-    () => [role1, role2, role3],
-    [role1, role2, role3]
+    () => [role1, role2],
+    [role1, role2]
   );
 
   return (

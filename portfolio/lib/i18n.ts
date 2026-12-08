@@ -90,7 +90,6 @@ export const translations: Record<Locale, Record<string, string>> = {
     hero_hi: "你好，我是",
     hero_role_1: "研究生",
     hero_role_2: "計算機工程師",
-    hero_role_3: "硬體與 iOS 開發者",
     hero_cta: "探索我的作品",
     hero_scroll: "向下滾動",
 
