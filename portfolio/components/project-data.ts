@@ -34,9 +34,9 @@ export const projects: Project[] = [
       "A fully synthesizable 8-bit RISC-V processor core implemented in Verilog, taken through the complete digital ASIC flow — RTL design, synthesis, floorplanning, place & route, clock tree synthesis, and signoff (DRC/LVS clean) — producing a tapeout-ready GDSII layout.",
     contribution:
       "Designed the RTL pipeline (fetch, decode, execute, write-back) and integrated the RV32I base integer instruction set. Performed logic synthesis with Cadence Genus, physical implementation with Cadence Innovus, and signoff verification (DRC/LVS) in Cadence Virtuoso. Delivered a clean GDSII layout at 180 nm with timing closure at 100 MHz.",
-    image: "/assets/IC-RISC-V-Core.png",
-    previewImg: "/assets/preview/IC-RISC-V-Core-1.png",
-    previewImg2: "/assets/preview/IC-RISC-V-Core-2.png",
+    image: "/assets/RISC-V-Pipeline.svg",
+    previewImg: "/assets/RISC-V-Pipeline.svg",
+    previewImg2: null,
     technologies: [
       "Verilog HDL",
       "Cadence Genus",
