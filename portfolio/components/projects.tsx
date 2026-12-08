@@ -1,9 +1,8 @@
 // File: components/projects.tsx
 "use client";
 import React, { useState } from "react";
-import { useTranslation } from "../lib/i18n";
 import {
-  IC_DESIGN_PROJECTS,
+  ACADEMIC_IC_PROJECTS,
   HARDWARE_PROJECTS,
   IOS_PROJECTS,
   Project,
@@ -16,37 +15,40 @@ type Locale = "en" | "zh-TW";
 
 const SECTIONS: Array<{
   key: string;
+  badgeKey: string;
   titleKey: string;
-  subtitleKey: string;
   items: Project[];
   accent: string;
+  gridCols: string;
 }> = [
   {
-    key: "ic-design",
-    titleKey: "projects_ic_digital",
-    subtitleKey: "projects_ic_analog",
-    items: IC_DESIGN_PROJECTS,
+    key: "academic-ic",
+    badgeKey: "section_ic_badge",
+    titleKey: "section_ic_title",
+    items: ACADEMIC_IC_PROJECTS,
     accent: "from-primary to-accent",
+    gridCols: "md:grid-cols-2",
   },
   {
     key: "hardware",
-    titleKey: "projects_embedded",
-    subtitleKey: "projects_embedded",
+    badgeKey: "section_embedded_badge",
+    titleKey: "section_embedded_title",
     items: HARDWARE_PROJECTS,
-    accent: "from-indigo-500 to-purple-600",
+    accent: "from-indigo-400 to-purple-500",
+    gridCols: "md:grid-cols-2 lg:grid-cols-3",
   },
   {
     key: "ios",
-    titleKey: "projects_ios",
-    subtitleKey: "projects_ios",
+    badgeKey: "section_ios_badge",
+    titleKey: "section_ios_title",
     items: IOS_PROJECTS,
-    accent: "from-blue-500 to-cyan-500",
+    accent: "from-sky-400 to-cyan-400",
+    gridCols: "md:grid-cols-2 lg:grid-cols-3",
   },
 ];
 
 export default function Projects({
   t,
-  locale,
 }: {
   t: (key: string) => string;
   locale: Locale;
@@ -56,71 +58,83 @@ export default function Projects({
     null
   );
   const [isVideoClosing, setIsVideoClosing] = useState(false);
-  const [showVideo, setShowVideo] = useState(false);
   const [isDetailClosing, setIsDetailClosing] = useState(false);
 
+  const handleOpenModal = (
+    project: Project,
+    modal: "details" | "video"
+  ) => {
+    setSelectedProject(project);
+    setActiveModal(modal);
+  };
+
   return (
-    <section id="projects" className="py-24 bg-background relative overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-primary/5 blur-[120px] -z-10" />
+    <section
+      id="projects"
+      className="py-24 bg-background relative overflow-hidden"
+    >
+      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-primary/5 blur-[120px] -z-10" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
-          <div className="inline-block px-6 py-3 rounded-full border border-border bg-card/50 text-primary text-sm font-medium mb-8 tracking-wide uppercase">
-            {t("projects_title")}
+          <div className="inline-block px-5 py-2 rounded-full border border-border bg-card/50 text-primary text-xs sm:text-sm font-medium mb-6 tracking-wide uppercase">
+            {t("projects_badge")}
           </div>
-          <h2 className="text-5xl md:text-6xl font-light text-foreground mb-6 tracking-tight text-shadow-glow">
-            My Latest{" "}
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-light text-foreground mb-6 tracking-tight text-shadow-glow">
+            {t("projects_heading_prefix")}{" "}
             <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent font-medium">
-              Creations
+              {t("projects_heading_accent")}
             </span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">
             {t("projects_subtitle")}
           </p>
         </div>
 
-        {/* Three categorized sections */}
-        {SECTIONS.map((section) =>
+        {/* Categorized project sections */}
+        {SECTIONS.map((section, sectionIdx) =>
           section.items.length === 0 ? null : (
-            <React.Fragment key={section.key}>
-              <h2
-                id={section.key}
-                className="text-4xl md:text-5xl font-light text-foreground mt-20 mb-8 border-b border-border pb-4 tracking-tight text-shadow"
-              >
-                <span
-                  className="px-3 py-1 rounded-full border border-border bg-card/50 text-[12px] font-semibold tracking-wider uppercase mr-3"
-                  style={{
-                    background: `linear-gradient(135deg, ${section.accent})`,
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                  }}
-                >
-                  {t(section.titleKey)}
+            <div
+              key={section.key}
+              id={section.key}
+              className={sectionIdx === 0 ? "mt-8" : "mt-20"}
+            >
+              <div className="flex flex-wrap items-center gap-3 mb-8 border-b border-border pb-4">
+                <span className="px-3 py-1 rounded-full border border-border bg-card/80 text-xs font-semibold tracking-wider uppercase">
+                  <span
+                    className={`bg-gradient-to-r ${section.accent} bg-clip-text text-transparent`}
+                  >
+                    {t(section.badgeKey)}
+                  </span>
                 </span>
-                {t(section.subtitleKey)}
-              </h2>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-light text-foreground tracking-tight">
+                  {t(section.titleKey)}
+                </h3>
+              </div>
+
+              <div className={`grid ${section.gridCols} gap-8`}>
                 {section.items.map((project, index) => (
                   <ProjectCard
                     key={project.id}
                     project={project}
                     index={index}
                     t={t}
-                    onSelect={setSelectedProject}
-                    setActiveModal={setActiveModal}
+                    onOpenModal={handleOpenModal}
                   />
                 ))}
               </div>
-            </React.Fragment>
+            </div>
           )
         )}
       </div>
 
       <VideoModal
         selectedProject={selectedProject ?? { videoDemo: null }}
-        showVideo={showVideo}
+        showVideo={activeModal === "video"}
         isVideoClosing={isVideoClosing}
-        setShowVideo={setShowVideo}
+        setShowVideo={(show) => {
+          if (!show) setActiveModal(null);
+        }}
         setActiveModal={setActiveModal}
         setIsVideoClosing={setIsVideoClosing}
         t={t}

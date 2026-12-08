@@ -60,28 +60,12 @@ export default function Contact({
             </a>
           </div>
 
-          {/* ORCID */}
-          <div className="mb-12 flex justify-center">
-            <a
-              href="https://orcid.org/0009-0002-0645-1796"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-border bg-card text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors group"
-            >
-              <span className="text-[10px] uppercase tracking-widest text-muted-foreground group-hover:text-accent-foreground">
-                {t("orcid_label")}
-              </span>
-              <span className="text-muted-foreground group-hover:text-accent-foreground">
-                0009-0002-0645-1796
-              </span>
-            </a>
-          </div>
-
           <div className="bg-card/50 backdrop-blur rounded-2xl p-8 shadow-xl border border-border/50">
             <p className="text-muted-foreground mb-6 text-left">
               {t("contact_built_with")}{" "}
               <span className="font-medium text-primary">Next.js</span>,{" "}
-              styled using <span className="font-medium text-primary">Tailwind CSS</span>, and{" "}
+              {t("contact_styled")}{" "}
+              <span className="font-medium text-primary">Tailwind CSS</span>,{" "}
               {t("contact_deployed")}{" "}
               <span className="font-medium text-primary">GitHub Pages</span>.
             </p>
@@ -96,34 +80,6 @@ export default function Contact({
                 </p>
               )}
             </div>
-          </div>
-
-          {/* Social row */}
-          <div className="flex justify-center gap-6 mt-10">
-            <a
-              href="https://github.com/Lunardy2509"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-full border border-border bg-card text-muted-foreground hover:text-primary hover:shadow-lg hover:shadow-primary/20 transition-all"
-            >
-              <Github className="w-5 h-5" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/ferdinand-lunardy-503648219/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-full border border-border bg-card text-muted-foreground hover:text-primary hover:shadow-lg hover:shadow-primary/20 transition-all"
-            >
-              <Linkedin className="w-5 h-5" />
-            </a>
-            <a
-              href="https://orcid.org/0009-0002-0645-1796"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-full border border-border bg-card text-muted-foreground hover:text-primary hover:shadow-lg hover:shadow-primary/20 transition-all"
-            >
-              <span className="text-[10px] font-bold tracking-tighter">ORCID</span>
-            </a>
           </div>
         </div>
       </div>

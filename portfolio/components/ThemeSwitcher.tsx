@@ -4,32 +4,23 @@ import { Sun, Moon } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 
 export default function ThemeSwitcher() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, mounted, toggleTheme } = useTheme();
+  const isDark = !mounted || theme === "dark";
 
   return (
     <button
+      type="button"
       onClick={toggleTheme}
-      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-      className="relative w-10 h-10 rounded-full bg-secondary border border-border flex items-center justify-center transition-all duration-500 hover:scale-110 focus:outline-none"
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-pressed={!isDark}
+      title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+      className="w-9 h-9 rounded-full bg-card border border-border flex items-center justify-center text-foreground hover:border-primary/60 hover:bg-secondary transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
     >
-      {/* Animated background pill that slides between sun and moon */}
-      <span
-        className={`absolute inset-0 rounded-full transition-all duration-500 ease-${
-          theme === "dark" ? "" : ""
-        } ${
-          theme === "dark"
-            ? "translate-x-1/2 bg-primary"
-            : "-translate-x-1/2 bg-accent"
-        }`}
-      />
-      <div className="relative z-10 flex items-center justify-center w-full h-full">
-        {theme === "dark" ? (
-          <Sun className="w-5 h-5 text-primary animate-[spin_4s_linear_infinite]" />
-        ) : (
-          <Moon className="w-5 h-5 text-accent" />
-        )}
-      </div>
-      <span className="absolute -inset-0.5 rounded-full border border-border/50 pointer-events-none" />
+      {isDark ? (
+        <Sun className="w-4 h-4 text-accent transition-transform duration-300 hover:rotate-45" />
+      ) : (
+        <Moon className="w-4 h-4 text-primary transition-transform duration-300 hover:-rotate-12" />
+      )}
     </button>
   );
 }

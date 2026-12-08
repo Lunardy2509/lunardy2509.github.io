@@ -1,9 +1,7 @@
 // File: components/VideoModal.tsx
 "use client";
+import { useEffect } from "react";
 import { X } from "lucide-react";
-import { useTranslation } from "../lib/i18n";
-
-type Locale = "en" | "zh-TW";
 
 interface VideoModalProps {
   selectedProject: { videoDemo: string | null };
@@ -22,8 +20,25 @@ export default function VideoModal({
   setShowVideo,
   setActiveModal,
   setIsVideoClosing,
-  t,
 }: VideoModalProps) {
+  const handleClose = () => {
+    setIsVideoClosing(true);
+    setTimeout(() => {
+      setShowVideo(false);
+      setActiveModal(null);
+      setIsVideoClosing(false);
+    }, 200);
+  };
+
+  useEffect(() => {
+    if (!showVideo) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") handleClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [showVideo]);
+
   if (
     !showVideo ||
     !selectedProject.videoDemo ||
@@ -33,9 +48,13 @@ export default function VideoModal({
   }
 
   return (
-    <div className="fixed inset-0 z-[999] bg-[#07090e]/90 backdrop-blur-sm flex items-center justify-center p-6 animate-fade-in">
+    <div
+      onClick={handleClose}
+      className="fixed inset-0 z-[999] bg-black/85 backdrop-blur-sm flex items-center justify-center p-6 animate-fade-in"
+    >
       <div
-        className={`relative w-[90vw] max-w-[402px] aspect-[402/874] rounded-3xl overflow-hidden shadow-2xl ${
+        onClick={(e) => e.stopPropagation()}
+        className={`relative w-[90vw] max-w-[402px] aspect-[402/874] rounded-3xl overflow-hidden shadow-2xl border border-border bg-black ${
           isVideoClosing ? "animate-pop-out" : "animate-pop-in"
         }`}
       >
@@ -44,20 +63,14 @@ export default function VideoModal({
           autoPlay
           controls
           muted
-          className="absolute top-[5.2%] left-[5.5%] w-[89%] h-[89%] rounded-[28px] object-cover"
+          className="w-full h-full object-contain"
         />
         <button
-          onClick={() => {
-            setIsVideoClosing(true);
-            setTimeout(() => {
-              setShowVideo(false);
-              setActiveModal(null);
-              setIsVideoClosing(false);
-            }, 300);
-          }}
-          className="absolute top-3.5 right-3.5 bg-white/10 backdrop-blur-sm text-white rounded-full p-1 hover:bg-white/20"
+          onClick={handleClose}
+          aria-label="Close video"
+          className="absolute top-3.5 right-3.5 bg-black/60 backdrop-blur-sm text-white rounded-full p-1.5 hover:bg-black/80 transition-colors cursor-pointer"
         >
-          <X className="w-6 h-6" />
+          <X className="w-5 h-5" />
         </button>
       </div>
     </div>
