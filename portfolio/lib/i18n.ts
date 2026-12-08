@@ -79,14 +79,14 @@ export const translations: Record<Locale, Record<string, string>> = {
     hero_scroll: "滾動",
     // About
     about_title: "關於我",
-    about_heading: "透過 IC 設計與硬體創新，",
+    about_heading: "透過 IC 設計工程，",
     about_heading_span: "打造無縫體驗",
     about_p1:
-      "我是計算機工程畢業生，也是 Apple Developer Academy @ BINUS Tangerang 第 8 期校友。我從事數位與類比 IC 佈局、嵌入式系統與 iOS 應用開發。",
+      "我是計算機工程研究生，也是 Apple Developer Academy @ BINUS Tangerang 第 8 期校友。我從事數位 IC 設計、嵌入式系統與 iOS 應用開發。",
     about_p2:
-      "我的經驗橫跨電晶體級類比設計與即時 iOS 解決方案，深受驅動，將硬體與軟體結合為無縫、智慧的系統。",
+      "我的經驗橫跨數位 IC 設計與類比 IC 設計，源於對整合硬體（如 FPGA 上的 AI 加速器，未來希望涉足 ASIC 設計）的深刻好奇。",
     about_p3:
-      "目前我是國立臺灣科技大學 (台科大) 碩士生，隸屬低功耗實驗室。我的研究專注於物聯網與低功耗 IC 設計。",
+      "目前我是國立臺灣科技大學 (臺灣科技大學) 碩士生，隸屬低功耗實驗室。我的研究專注於數位 IC 設計、嵌入式系統與可穿戴生醫設備。",
     about_ios_dev: "iOS 開發",
     about_apple: "Apple 生態系統",
     about_hardware: "實作硬體",
@@ -123,7 +123,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     orcid_label: "ORCID",
     orcid_link: "https://orcid.org/0009-0002-0645-1796",
     // Wafer 3D label
-    wafer_label: "矽晶圓 · 數位與類比佈局",
+    wafer_label: "矽晶圓 · 數位與類比積體電路設計",
   },
 };
 
