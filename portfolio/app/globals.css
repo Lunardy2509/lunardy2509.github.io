@@ -1,112 +1,145 @@
-/* File: styles/globals.css */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  /* Semantic design tokens — IC Design / electronics theme */
+  --color-background: #07090e;
+  --color-foreground: #f1f5f9;
+  --color-card: #0f172a;
+  --color-card-foreground: #f1f5f9;
+  --color-popover: #0f172a;
+  --color-popover-foreground: #f1f5f9;
+
+  --color-primary: #22d3ee;      /* circuit cyan */
+  --color-primary-foreground: #07090e;
+  --color-secondary: #1e293b;
+  --color-secondary-foreground: #f1f5f9;
+  --color-muted: #1e293b;
+  --color-muted-foreground: #94a3b8;
+  --color-accent: #f59e0b;       /* chip amber */
+  --color-accent-foreground: #07090e;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #f1f5f9;
+  --color-border: #1e293b;
+  --color-input: #1e293b;
+  --color-ring: #22d3ee;
+
+  --radius: 0.75rem;
+
+  /* Custom IC design palette */
+  --color-circuit: #22d3ee;
+  --color-circuit-glow: rgba(34, 211, 238, 0.35);
+  --color-chip-amber: #f59e0b;
+  --color-chip-amber-glow: rgba(245, 158, 11, 0.3);
+  --color-silicon: #0f172a;
+  --color-silicon-glow: rgba(30, 41, 59, 0.6);
+  --color-vintage: #a16207;
+
+  /* Easing / duration helpers */
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-slow: 1200ms;
+}
+
+[data-theme="light"] {
+  --color-background: #f8fafc;
+  --color-foreground: #0f172a;
+  --color-card: #ffffff;
+  --color-card-foreground: #0f172a;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0f172a;
+
+  --color-primary: #0891b2;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f1f5f9;
+  --color-secondary-foreground: #0f172a;
+  --color-muted: #e2e8f0;
+  --color-muted-foreground: #475569;
+  --color-accent: #d97706;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #b91c1c;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #cbd5e1;
+  --color-input: #cbd5e1;
+  --color-ring: #0891b2;
+
+  --color-circuit: #0891b2;
+  --color-circuit-glow: rgba(8, 145, 178, 0.25);
+  --color-chip-amber: #d97706;
+  --color-chip-amber-glow: rgba(217, 119, 6, 0.2);
+  --color-silicon: #ffffff;
+  --color-silicon-glow: rgba(248, 250, 252, 0.6);
+}
 
 html {
   scroll-behavior: smooth;
 }
 
-/* Custom animations */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
+body {
+  background: var(--background);
+  color: var(--foreground);
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-/* Glassmorphism effect */
-.glass {
-  background: rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-/* Gradient text animation */
-@keyframes gradient {
-  0%, 100% {
-    background-size: 200% 200%;
-    background-position: left center;
-  }
-  50% {
-    background-size: 200% 200%;
-    background-position: right center;
-  }
-}
-
-.animate-gradient {
-  animation: gradient 3s ease infinite;
-}
-
-/* Custom transition durations */
-.duration-2000 {
-  transition-duration: 2000ms;
-}
-
-/* Cursor Ring */
-.cursor-ring {
-  position: fixed;
-  pointer-events: none;
-  z-index: 9999;
-  width: 48px;
-  height: 48px;
-  border: 2px solid #a1a1aa; /* neutral-400 */
-  border-radius: 9999px;
-  transform: translate(-50%, -50%);
-  transition: all 80ms ease;
-}
-
-/* Cursor Dot */
-.cursor-dot {
-  position: fixed;
-  pointer-events: none;
-  z-index: 9999;
-  width: 8px;
-  height: 8px;
-  background-color: #a1a1aa;
-  border-radius: 9999px;
-  transform: translate(-50%, -50%);
-  transition: all 40ms ease;
-}
-
-@keyframes pop-in {
-  0% {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes pop-out {
-  0% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-}
-
+/* Custom utilities */
 @layer utilities {
-  .animate-pop-in {
-    animation: pop-in 0.3s ease-out both;
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
   }
-  .animate-pop-out {
-    animation: pop-out 0.3s ease-out both;
+  .text-shadow-glow {
+    text-shadow: 0 0 14px rgba(34, 211, 238, 0.35),
+                 0 0 28px rgba(34, 211, 238, 0.18);
+  }
+  .box-shadow-glow {
+    box-shadow: 0 0 24px rgba(34, 211, 238, 0.15);
+  }
+  .box-shadow-amber {
+    box-shadow: 0 0 24px rgba(245, 158, 11, 0.15);
+  }
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
   }
 }
 
-/* globals.css or tailwind global layer */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-8px) rotate(1deg); }
+  66% { transform: translateY(4px) rotate(-1deg); }
+}
+.animate-float-slow {
+  animation: float 7s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-10%); }
+  100% { transform: translateY(10%); }
+}
+.animate-scanline {
+  animation: scanline 6s linear infinite;
+}
+
+@keyframes trace-draw {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+.animate-trace-draw {
+  animation: trace-draw 3s ease-out forwards;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #07090e; }
+::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #334155; }
+
 @media (max-width: 768px) {
   .cursor-dot,
   .cursor-ring {

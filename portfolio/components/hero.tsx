@@ -2,6 +2,9 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { Github, Linkedin, Mail, ChevronRight } from "lucide-react";
+import { useTranslation } from "../lib/i18n";
+
+type Locale = "en" | "zh-TW";
 
 const TypingAnimation = ({
   texts,
@@ -42,24 +45,43 @@ const TypingAnimation = ({
   return (
     <span className={className}>
       {currentText}
-      <span className="animate-pulse">|</span>
+      <span className="animate-pulse text-primary">|</span>
     </span>
   );
 };
 
-export default function Hero({ onScroll }: { onScroll: () => void }) {
+export default function Hero({
+  t,
+  locale,
+  onScroll,
+}: {
+  t: (key: string) => string;
+  locale: Locale;
+  onScroll: () => void;
+}) {
+  const typingTexts = locale === "en"
+    ? [t("hero_role_1"), t("hero_role_2"), t("hero_role_3")]
+    : [t("hero_role_1"), t("hero_role_2"), t("hero_role_3")];
+
   return (
     <section
       id="home"
-      className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 pt-16"
+      className="min-h-screen bg-background pt-16 relative overflow-hidden"
     >
-      <div className="flex flex-col items-center justify-center min-h-screen px-6 sm:px-8">
-        <div className="text-center max-w2xl mx-auto overflow-visible">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-semibold text-gray-800 mb-10 leading-normal">
-            <span className="block">Hi, I'm</span>
+      {/* Decorative circuit glow behind hero */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-primary/10 blur-[120px] -z-10 animate-pulse-glow" />
+      <div className="absolute top-1/4 right-0 w-[500px] h-[500px] rounded-full bg-accent/10 blur-[120px] -z-10 animate-pulse-glow" style={{ animationDelay: "2s" }} />
+
+      <div className="flex flex-col items-center justify-center min-h-screen px-6 sm:px-8 relative z-10">
+        <div className="text-center max-w-2xl mx-auto overflow-visible">
+          <div className="inline-block px-4 py-2 rounded-full border border-border bg-card/50 text-primary text-sm font-medium mb-8">
+            {t("nav_home")}
+          </div>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-light text-foreground mb-6 leading-none tracking-tight text-shadow-glow">
+            <span className="block">{t("hero_hi")}</span>
             <TypingAnimation
-              texts={["an iOS Developer", "a Computer Engineer"]}
-              className="block bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent font-medium mt-2 pb-2"
+              texts={typingTexts}
+              className="block bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent font-medium mt-2 pb-2"
             />
           </h1>
 
@@ -67,37 +89,52 @@ export default function Hero({ onScroll }: { onScroll: () => void }) {
           <div className="flex flex-wrap justify-center gap-6 mb-12 sm:mb-16">
             <a
               href="https://github.com/Lunardy2509"
-              className="p-4 rounded-full bg-white shadow-md hover:shadow-xl transition hover:scale-110 group"
+              className="p-4 rounded-full bg-card border border-border shadow-lg hover:shadow-primary/25 transition hover:scale-110 group"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <Github className="w-6 h-6 text-gray-700 group-hover:text-blue-600" />
+              <Github className="w-6 h-6 text-muted-foreground group-hover:text-primary" />
             </a>
             <a
               href="https://www.linkedin.com/in/ferdinand-lunardy-503648219/"
-              className="p-4 rounded-full bg-white shadow-md hover:shadow-xl transition hover:scale-110 group"
+              className="p-4 rounded-full bg-card border border-border shadow-lg hover:shadow-primary/25 transition hover:scale-110 group"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <Linkedin className="w-6 h-6 text-gray-700 group-hover:text-blue-600" />
+              <Linkedin className="w-6 h-6 text-muted-foreground group-hover:text-primary" />
             </a>
             <a
               href="mailto:ferdinandlunardy@gmail.com"
-              className="p-4 rounded-full bg-white shadow-md hover:shadow-xl transition hover:scale-110 group"
+              className="p-4 rounded-full bg-card border border-border shadow-lg hover:shadow-primary/25 transition hover:scale-110 group"
             >
-              <Mail className="w-6 h-6 text-gray-700 group-hover:text-blue-600" />
+              <Mail className="w-6 h-6 text-muted-foreground group-hover:text-primary" />
+            </a>
+            <a
+              href="https://orcid.org/0009-0002-0645-1796"
+              className="p-4 rounded-full bg-card border border-border shadow-lg hover:shadow-primary/25 transition hover:scale-110 group"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="ORCID"
+            >
+              <span className="w-6 h-6 text-muted-foreground group-hover:text-primary text-xs font-bold tracking-tighter">
+                ORCID
+              </span>
             </a>
           </div>
 
           {/* CTA Button */}
           <button
             onClick={onScroll}
-            className="group inline-flex items-center px-6 py-3 sm:px-8 sm:py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-medium hover:from-blue-700 hover:to-purple-700 transition hover:scale-105 hover:shadow-lg"
+            className="group inline-flex items-center px-6 py-3 sm:px-8 sm:py-4 bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-full font-medium hover:shadow-lg hover:shadow-primary/40 transition hover:scale-105"
           >
-            Explore My Work
+            {t("hero_cta")}
             <ChevronRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </button>
         </div>
 
         {/* Subtle scroll hint */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-xs text-gray-400 tracking-widest animate-pulse">
-          SCROLL
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-xs text-muted-foreground tracking-widest animate-pulse">
+          {t("hero_scroll")}
         </div>
       </div>
     </section>

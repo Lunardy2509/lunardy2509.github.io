@@ -1,98 +1,79 @@
 // File: components/about.tsx
 "use client";
 import React from "react";
-import { Smartphone, Code, Globe, Settings } from "lucide-react";
-import { useScrollAnimation } from "../lib/utils";
+import { Code, Globe, Settings, Microchip, Layers } from "lucide-react";
+import ICWafer3D from "./ICWafer3D";
+import { useTranslation } from "../lib/i18n";
 
-export default function About() {
-  const visibleElements = useScrollAnimation();
+type Locale = "en" | "zh-TW";
 
+export default function About({
+  t,
+  locale,
+}: {
+  t: (key: string) => string;
+  locale: Locale;
+}) {
   return (
-    <section id="about" className="py-20 bg-white">
-      <div className="max-w-6xl mx-auto px-6">
-        <div
-          id="about-content"
-          data-animate
-          className={`transition-all duration-1000 ${
-            visibleElements.has("about-content")
-              ? "opacity-100 translate-y-0"
-              : "opacity-0 translate-y-8"
-          }`}
-        >
-          <div className="text-center mb-16">
-            <div className="inline-block px-4 py-2 bg-blue-100 text-blue-600 rounded-full text-sm font-medium mb-8">
-              About Me
+    <section id="about" className="py-24 bg-background relative overflow-hidden">
+      {/* Decorative glows */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-primary/10 blur-[120px] -z-10" />
+      <div className="absolute bottom-0 right-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full bg-accent/10 blur-[120px] -z-10" />
+
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <div className="text-center mb-16">
+          <div className="inline-block px-4 py-2 rounded-full border border-border bg-card/50 text-primary text-sm font-medium mb-8">
+            {t("about_title")}
+          </div>
+          <h2 className="text-4xl md:text-5xl font-light text-foreground mb-6 tracking-tight text-shadow-glow">
+            {t("about_heading")}{" "}
+            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent font-medium">
+              {t("about_heading_span")}
+            </span>
+          </h2>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          {/* Left: photo + 3D wafer */}
+          <div className="space-y-6">
+            <div className="relative group">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 rounded-3xl blur opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="relative rounded-3xl overflow-hidden border border-border bg-card shadow-2xl shadow-primary/10">
+                <img
+                  src="/assets/Ferdinand-Lunardy.png"
+                  alt="Ferdinand Lunardy"
+                  className="w-full h-auto object-cover"
+                />
+              </div>
             </div>
-            <h2 className="text-4xl md:text-5xl font-light text-gray-800 mb-4">
-              Engineering Seamless Experiences Through{" "}
-              <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent font-medium">
-                Hardware and iOS Innovation
-              </span>
-            </h2>
+            <ICWafer3D className="max-w-sm" />
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <div className="bg-white rounded-3xl p-8 shadow-xl border border-gray-200">
-                <div className="flex items-center justify-center w-full bg-gradient-to-br from-blue-100 to-purple-100 rounded-2xl overflow-hidden">
-                  <img
-                    src="/assets/Ferdinand-Lunardy.png"
-                    alt="Ferdinand Lunardy"
-                    className="w-full h-full object-contain rounded-2xl shadow-lg"
-                  />
-                </div>
-                <div className="flex items-center justify-center mt-6 space-x-4">
-                  <img
-                    src="/assets/AppleTeacherSwiftPlaygrounds-Logo.svg"
-                    alt="Apple Teacher Swift Playgrounds"
-                    className="h-16 w-auto"
-                  />
-                </div>
-              </div>
-            </div>
+          {/* Right: content */}
+          <div className="space-y-6">
+            <p className="text-lg text-muted-foreground leading-relaxed text-justify">
+              {t("about_p1")}
+            </p>
+            <p className="text-lg text-muted-foreground leading-relaxed text-justify">
+              {t("about_p2")}
+            </p>
+            <p className="text-lg text-muted-foreground leading-relaxed text-justify">
+              {t("about_p3")}
+            </p>
 
-            <div className="space-y-6">
-              <p className="text-lg text-gray-700 leading-relaxed text-justify">
-                I am a Computer Engineering graduate and Alumni of the Apple
-                Developer Academy @ BINUS Tangerang Cohort 8, familiar with
-                SwiftUI, UIKit, Combine, MVVM, TCA, Firebase, etc. To build
-                efficient performance, user-centric mobile solutions.
-              </p>
-
-              <p className="text-lg text-gray-700 leading-relaxed text-justify">
-                My experiences span from microcontroller-based prototypes to
-                real-time iOS solutions, driven by a deep curiosity to bridge
-                hardware and software into seamless, intelligent systems.
-              </p>
-
-              <p className="text-lg text-gray-700 leading-relaxed text-justify">
-                Currently, I am a Master's student at the National Taiwan University of Science and Technology (台科大), where I am a member of the Low Power Laboratory. Under the guidance of my advising professor, my research is centered on IoT and Low Power systems. In addition to my academic research, I am actively managing an ongoing technical project, further deepening my expertise in smart, connected technologies within Taiwan’s tech ecosystem.
-              </p>
-
-              <div className="flex flex-wrap gap-4 pt-6">
-                {/* <div className="flex items-center bg-blue-50 px-4 py-2 rounded-full">
-                  <Smartphone className="w-5 h-5 text-blue-600 mr-2" />
-                  <span className="text-blue-700 font-medium">
-                    iOS Development
-                  </span>
-                </div> */}
-                <div className="flex items-center bg-purple-50 px-4 py-2 rounded-full">
-                  <Code className="w-5 h-5 text-purple-600 mr-2" />
-                  <span className="text-purple-700 font-medium">Swift</span>
+            <div className="flex flex-wrap gap-4 pt-2">
+              {[
+                { icon: Code, label: t("about_ios_dev"), color: "text-primary", bg: "bg-primary/10" },
+                { icon: Microchip, label: t("about_ic"), color: "text-accent", bg: "bg-accent/10" },
+                { icon: Globe, label: t("about_apple"), color: "text-violet-600 dark:text-violet-400", bg: "bg-violet-50/50" },
+                { icon: Settings, label: t("about_hardware"), color: "text-indigo-600 dark:text-indigo-400", bg: "bg-indigo-50/50" },
+                { icon: Layers, label: t("projects_mixed_signal"), color: "text-pink-600 dark:text-pink-400", bg: "bg-pink-50/50" },
+              ].map((chip, i) => (
+                <div key={i} className={`flex items-center gap-2 px-4 py-2 rounded-full border border-border ${chip.bg} ${chip.color} text-sm font-medium`}>
+                  <chip.icon className="w-5 h-5" />
+                  <span>{chip.label}</span>
                 </div>
-                <div className="flex items-center bg-violet-50 px-4 py-2 rounded-full">
-                  <Globe className="w-5 h-5 text-violet-600 mr-2" />
-                  <span className="text-violet-700 font-medium">
-                    Apple Ecosystem
-                  </span>
-                </div>
-                <div className="flex items-center bg-indigo-50 px-4 py-2 rounded-full">
-                  <Settings className="w-5 h-5 text-indigo-600 mr-2" />
-                  <span className="text-indigo-700 font-medium">
-                    Hands-on Hardware
-                  </span>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
