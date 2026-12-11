@@ -50,13 +50,23 @@ export default function Contact({
             {t("contact_heading")}
           </h2>
 
-          <div className="mb-12 flex justify-center">
+          <div className="flex justify-center">
             <a
               href="mailto:ferdilunardy@gmail.com"
               className="inline-flex items-center gap-2 text-lg md:text-xl text-muted-foreground hover:text-primary transition-colors duration-300 group"
             >
               <Mail className="w-5 h-5 group-hover:text-primary" />
               <span>ferdilunardy@gmail.com</span>
+            </a>
+          </div>
+
+          <div className="mb-8 flex justify-center">
+            <a
+              href="mailto:M11402822@mail.ntust.edu.tw"
+              className="inline-flex items-center gap-2 text-lg md:text-xl text-muted-foreground hover:text-primary transition-colors duration-300 group"
+            >
+              <Mail className="w-5 h-5 group-hover:text-primary" />
+              <span>M11402822@mail.ntust.edu.tw</span>
             </a>
           </div>
 
@@ -76,7 +86,7 @@ export default function Contact({
               {time && (
                 <p className="text-sm text-muted-foreground flex items-center gap-2">
                   <Clock className="w-4 h-4" />
-                  {time} {locale === 'en' ? t('contact_taipei') : '台北 GMT+8'}
+                  {time} {locale === 'en' ? t('contact_taipei') : '臺北 GMT+8'}
                 </p>
               )}
             </div>

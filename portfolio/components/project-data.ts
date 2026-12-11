@@ -65,7 +65,7 @@ export const projects: Project[] = [
       contribution:
         "於 Xilinx ISE 14.7 將整顆處理器由期中電路圖設計改寫為結構化與行為層級 Verilog HDL，使 Slice LUT 使用量由 1,370 降至 663（佔用 277 個 Slice），並在 50 MHz 下達成時序評分 0。完成 16 個模組測試平台與 5 支完整組合語言程式（包含 1,964 週期完成之 16 字組插入排序）的行為層級與繞線後模擬驗證。",
     },
-    image: "/assets/RISC-CPU-Datapath.png",
+    image: "/assets/RISC-V-16b-Complete-Computer.png",
     previewImg: "/assets/preview/RISC-CPU-FSM.png",
     previewImg2: "/assets/preview/RISC-CPU-Sim.png",
     previewLabel1: "Multi-Cycle Moore FSM Controller",
@@ -89,14 +89,14 @@ export const projects: Project[] = [
     processNode: "0.18-µm CMOS",
     metrics: "79.1–80.7 dB Gain · 61.5°–64.5° PM · 40 nW",
     imageBg: "dark",
-    title: "40-nW Two-Stage Miller Op-Amp (Lab 2)",
+    title: "40-nW Two-Stage Miller Op-Amp",
     subtitle: "Analog IC Design · Subthreshold CMOS Amplifier",
     description:
       "Subthreshold two-stage Miller-compensated operational amplifier and 3-µA PMOS current source designed in 0.18-µm CMOS (cic018.l) at VDD = 1 V with a 1-pF capacitive load. Also includes an optional positive-feedback telescopic cascode amplifier reaching 110.26 dB gain at 69.83 nW.",
     contribution:
       "Sized the weak-inversion differential pair (~10 nA per branch), beta-multiplier bias (R = 2.2 MΩ), and Miller compensation network (RC = 4.19 MΩ, CC = 1.10 pF) in Cadence Virtuoso and simulated TT, FF, and SS corners in Synopsys HSPICE. Achieved 79.14 to 80.70 dB DC gain, 17.86 to 20.10 kHz GBW, 61.45° to 64.52° phase margin, and 38.66 to 41.50 nW power.",
     zh: {
-      title: "40-nW 兩級密勒補償運算放大器（Lab 2）",
+      title: "40-nW 兩級密勒補償運算放大器",
       subtitle: "類比積體電路設計 · 次臨界區 CMOS 放大器",
       metrics: "增益 79.1–80.7 dB · 相位裕度 61.5°–64.5° · 功耗 40 nW",
       description:
@@ -128,14 +128,14 @@ export const projects: Project[] = [
     processNode: "0.18-µm CMOS",
     metrics: "44.4 nW · 62.2 ppm/°C (TT) · 65.2 dB PSRR",
     imageBg: "dark",
-    title: "44-nW Subthreshold Voltage Reference (Lab 3)",
+    title: "44-nW Subthreshold Voltage Reference",
     subtitle: "Analog IC Design · Self-Biased CMOS Reference",
     description:
       "Self-biased subthreshold voltage reference in 0.18-µm CMOS at VDD = 1 V generating a 159.6-mV output from the VGS difference between thick-oxide (N_33) and thin-oxide (N_18) NMOS devices, equalized by the Lab 2 two-stage op-amp.",
     contribution:
       "Built the closed-loop reference in Cadence Virtuoso and verified temperature sweeps (-20 °C to 120 °C) and AC PSRR across TT, FF, and SS corners in Synopsys HSPICE. Achieved 44.38 nW at 25 °C TT (39.19 to 72.32 nW worst case), 55.09 to 72.68 dB PSRR at 100 Hz, and temperature coefficients of 62.22 ppm/°C (TT) and 86.34 ppm/°C (FF).",
     zh: {
-      title: "44-nW 次臨界區參考電壓源（Lab 3）",
+      title: "44-nW 次臨界區參考電壓源",
       subtitle: "類比積體電路設計 · 自偏壓 CMOS 參考電壓源",
       metrics: "功耗 44.4 nW · 溫度係數 62.2 ppm/°C（TT）· PSRR 65.2 dB",
       description:
@@ -167,14 +167,14 @@ export const projects: Project[] = [
     processNode: "0.18-µm CMOS",
     metrics: "ENOB 3.94–4.00 bits · |INL| ≤ 0.116 LSB · 100 MS/s",
     imageBg: "dark",
-    title: "4-Bit W-2W Current-Steering DAC (Lab 4)",
+    title: "4-Bit W-2W Current-Steering DAC",
     subtitle: "Analog IC Design · 100 MS/s CMOS Data Converter",
     description:
       "4-bit binary-weighted W-2W current-steering DAC in 0.18-µm CMOS at VDD = 1.8 V with an 80-µA reference current (ILSB = 5 µA) driving 10-kΩ differential loads, validated across all 9 PVT corners (TT/FF/SS at -40, 27, and 125 °C).",
     contribution:
       "Designed the W-2W MOS current-division ladder, minimum-length complementary switch drivers, and trimmed MSB source (M0 = 1.78 µm) in Cadence Virtuoso. Characterized static and dynamic metrics in Spectre ADE Assembler, ViVA, and HSPICE: 1.443 to 1.526 V differential swing, peak |INL| <= 0.116 LSB, peak |DNL| <= 0.204 LSB, and 3.936 to 3.996-bit ENOB for a 49.902-MHz sine at 100 MS/s.",
     zh: {
-      title: "4 位元 W-2W 電流導引式 DAC（Lab 4）",
+      title: "4 位元 W-2W 電流導引式 DAC",
       subtitle: "類比積體電路設計 · 100 MS/s CMOS 數位類比轉換器",
       metrics: "ENOB 3.94–4.00 位元 · |INL| ≤ 0.116 LSB · 100 MS/s",
       description:

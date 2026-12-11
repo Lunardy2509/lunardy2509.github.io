@@ -86,7 +86,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     nav_contact: "聯絡",
 
     // Hero
-    hero_badge: "國立臺灣科技大學 · 低功耗實驗室",
+    hero_badge: "國立臺灣科技大學 · 低功率系統實驗室",
     hero_hi: "你好，我是",
     hero_role_1: "研究生",
     hero_role_2: "計算機工程師",
@@ -98,11 +98,11 @@ export const translations: Record<Locale, Record<string, string>> = {
     about_heading: "橫跨硬體、電路與軟體，",
     about_heading_span: "打造完整系統",
     about_p1:
-      "我畢業於計算機工程學系，同時也是 Apple Developer Academy @ BINUS Tangerang 第 8 期校友。作品涵蓋 FPGA 數位系統、類比 CMOS 課程實作、嵌入式原型與原生 iOS 應用。",
+      "我畢業於電子工程學系，同時也是 Apple Developer Academy @ BINUS Tangerang 第 8 期校友。作品涵蓋 FPGA 數位系統、類比 CMOS 課程實作、嵌入式原型與原生 iOS 應用。",
     about_p2:
       "在研究所課程與實驗室研究中，我使用 Verilog 實作多週期處理器，透過 Cadence Virtuoso 與 HSPICE 模擬次臨界類比電路，並將感測器與韌體整合至行動裝置介面。",
     about_p3:
-      "目前就讀國立臺灣科技大學電子工程系碩士班，隸屬低功耗實驗室，研究方向聚焦於數位積體電路設計、嵌入式系統與穿戴式生醫裝置。",
+      "目前就讀國立臺灣科技大學電子工程系碩士班，隸屬低功率系統實驗室，研究方向聚焦於數位積體電路設計、嵌入式系統與穿戴式生醫裝置。",
     about_ic: "數位與類比 IC",
     about_fpga: "FPGA 與 Verilog",
     about_hardware: "嵌入式硬體",
@@ -123,9 +123,9 @@ export const translations: Record<Locale, Record<string, string>> = {
     section_ios_title: "iOS 應用程式",
 
     view_more: "查看詳情",
-    code: "程式碼",
+    code: "Code",
     store: "App Store",
-    demo: "影片展示",
+    demo: "Demo",
     modal_description: "專案簡介",
     modal_contribution: "實作與驗證結果",
     modal_platform: "製程 / 平台",
