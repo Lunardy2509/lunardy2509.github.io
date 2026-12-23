@@ -39,7 +39,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     projects_heading_prefix: "Academic",
     projects_heading_accent: "Projects",
     projects_subtitle:
-      "Graduate coursework in FPGA digital systems and 0.18-µm CMOS analog circuits, alongside embedded hardware and iOS applications.",
+      "Graduate coursework in FPGA digital systems, 0.18-µm CMOS, and 16-nm FinFET analog circuits, alongside embedded hardware and iOS applications.",
     section_ic_badge: "NTUST Coursework",
     section_ic_title: "Digital & Analog IC Projects",
     section_embedded_badge: "Hardware",
@@ -114,7 +114,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     projects_heading_prefix: "學術",
     projects_heading_accent: "專案",
     projects_subtitle:
-      "研究所階段的 FPGA 數位系統與 0.18-µm CMOS 類比電路課程專案，以及嵌入式硬體與 iOS 應用程式。",
+      "研究所階段的 FPGA 數位系統與 0.18-µm CMOS／16-nm FinFET 類比電路課程專案，以及嵌入式硬體與 iOS 應用程式。",
     section_ic_badge: "台科大研究所課程",
     section_ic_title: "數位與類比 IC 專案",
     section_embedded_badge: "硬體系統",
