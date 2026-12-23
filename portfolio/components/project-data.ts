@@ -83,6 +83,46 @@ export const projects: Project[] = [
     videoDemo: null,
   },
   {
+    id: "fpga-ai-accelerator",
+    category: "ic-digital",
+    layoutType: "digital",
+    processNode: "Arty A7 FPGA · 16-nm FinFET",
+    metrics: "3.64× Total Speedup · 5.5–6.8× Recognition · 2.95 mW @ 100 MHz",
+    imageBg: "light",
+    title: "INT8 CNN AI Accelerator SoC",
+    subtitle: "Low Power SoC Design · Digilent Arty A7 FPGA",
+    description:
+      "A hardware/software co-designed INT8 CNN AI accelerator integrated into a LiteX VexRiscv SMP Linux SoC on the Digilent Arty A7 FPGA for real-time facial recognition, built to benchmark custom hardware acceleration directly against single- and dual-core CPU execution.",
+    contribution:
+      "Designed and verified the Verilog RTL Accelerator Core featuring an 8-lane parallel INT8 MAC PE array with power-of-two requantization, 8 ReLU/bypass units, dedicated CONV/POOL/FC FSM controllers, result packer, and dual-port 64-bit BRAM interface over AXI4-Lite and AXI4-Stream DMA. Benchmarked on the Digilent Arty A7 against VexRiscv CPU execution (729.8 ms single-core / 615.2 ms dual-core software vs. 226.1 ms / 200.2 ms with hardware acceleration), achieving 3.64× overall speedup (1.3 to 3.2 FPS) and 5.5–6.8× recognition speedup (~20 ms core compute), plus 16-nm FinFET (N16ADFP) DC synthesis at 100 MHz (763,934 µm², 2.95 mW SAIF power with clock gating).",
+    zh: {
+      title: "INT8 卷積神經網路 AI 加速器晶片系統",
+      subtitle: "低功率系統晶片設計 · Digilent Arty A7 FPGA",
+      metrics: "整體加速 3.64× · 辨識加速 5.5–6.8× · 100 MHz 功耗 2.95 mW",
+      description:
+        "整合於 Digilent Arty A7 FPGA 上 LiteX VexRiscv SMP Linux 系統晶片之軟硬體協同 INT8 CNN AI 加速器，應用於即時人臉辨識系統，並與單核心及雙核心純 CPU 軟體執行進行實機效能對比。",
+      contribution:
+        "以 Verilog RTL 設計並驗證 Accelerator Core，包含 8 通道平行 INT8 MAC 處理單元陣列（支援位移再量化與飽和處理）、8 組 ReLU／旁路單元、專用 CONV／POOL／FC 狀態機控制器、資料打包器，並透過 AXI4-Lite 控制暫存器與 AXI4-Stream DMA 銜接雙埠 64 位元 BRAM。於 Arty A7 實測相較純 CPU 執行（單核 729.8 ms／雙核 615.2 ms），搭配硬體加速器降至 226.1 ms／200.2 ms，達成 3.64× 整體加速（1.3 至 3.2 FPS）與 5.5–6.8× 辨識加速（硬體運算約 20 ms）；另完成 N16ADFP 16-nm FinFET 100 MHz DC 合成，總面積 763,934 µm²、時脈閘控後 SAIF 功耗僅 2.95 mW。",
+    },
+    image: "/assets/FPGA-AI-Accelerator-Arch.png",
+    previewImg: "/assets/preview/FPGA-AI-Accelerator-Core.png",
+    previewImg2: "/assets/preview/FPGA-AI-Accelerator-Benchmark.jpg",
+    previewLabel1: "Accelerator Core Internal Datapath & Controllers",
+    previewLabel2: "Digilent Arty A7 Dual-Core Hardware Acceleration Benchmark",
+    technologies: [
+      "Verilog HDL",
+      "Digilent Arty A7",
+      "LiteX / VexRiscv",
+      "AXI4-Lite & DMA",
+      "INT8 CNN Accelerator",
+      "Synopsys DC (16-nm)",
+      "Clock Gating",
+    ],
+    github: null,
+    appStore: null,
+    videoDemo: null,
+  },
+  {
     id: "analog-lab2-opamp",
     category: "ic-analog",
     layoutType: "analog",
@@ -104,9 +144,9 @@ export const projects: Project[] = [
       contribution:
         "於 Cadence Virtuoso 設計弱反轉區差動輸入對（每支路約 10 nA）、Beta 倍增器偏壓電路（R = 2.2 MΩ）與密勒補償網路（RC = 4.19 MΩ、CC = 1.10 pF），並以 Synopsys HSPICE 驗證 TT、FF、SS 三種製程角落。實測模擬結果達成 79.14 至 80.70 dB 直流增益、17.86 至 20.10 kHz 單位增益頻寬、61.45° 至 64.52° 相位裕度及 38.66 至 41.50 nW 總功耗。",
     },
-    image: "/assets/Analog-Lab2-OpAmp.png",
+    image: "/assets/lab2_2_two_stage_opamp.png",
     previewImg: "/assets/preview/Analog-Lab2-Bode.png",
-    previewImg2: "/assets/preview/Analog-Lab2-Cascode.png",
+    previewImg2: "/assets/lab2_3_telescopic_cascode_opamp.png",
     previewLabel1: "Open-Loop Gain & Phase Bode Plot (TT / FF / SS)",
     previewLabel2: "Optional Positive-Feedback Telescopic Cascode Schematic",
     technologies: [
@@ -143,7 +183,7 @@ export const projects: Project[] = [
       contribution:
         "在 Cadence Virtuoso 完成閉迴路電路建構，並於 Synopsys HSPICE 進行 -20 °C 至 120 °C 溫度掃描與 TT、FF、SS 角落之交流電源拒斥比（PSRR）模擬。於 25 °C TT 下功耗僅 44.38 nW（全條件最差 72.32 nW），100 Hz 下 PSRR 達 55.09 至 72.68 dB，TT 與 FF 角落溫度係數分別為 62.22 ppm/°C 與 86.34 ppm/°C。",
     },
-    image: "/assets/Analog-Lab3-Vref.png",
+    image: "/assets/lab3_1_sch_voltage_reference.png",
     previewImg: "/assets/preview/Analog-Lab3-Temp.png",
     previewImg2: "/assets/preview/Analog-Lab3-PSRR.png",
     previewLabel1: "VOUT vs. Temperature (-20 °C to 120 °C, TT)",
@@ -182,7 +222,7 @@ export const projects: Project[] = [
       contribution:
         "在 Cadence Virtuoso 設計 W-2W MOS 電流分流階梯、最小通道長度互補開關驅動器及微調 MSB 電流源（M0 = 1.78 µm），並透過 Spectre ADE Assembler、ViVA 與 HSPICE 交叉驗證靜態與動態特性：差動輸出擺幅 1.443 至 1.526 V、最大 |INL| ≤ 0.116 LSB、最大 |DNL| ≤ 0.204 LSB，且在 100 MS/s 下輸入 49.902-MHz 正弦波達 3.936 至 3.996 位元 ENOB。",
     },
-    image: "/assets/Analog-Lab4-DAC.png",
+    image: "/assets/lab4_W2W_DAC_sch.png",
     previewImg: "/assets/preview/Analog-Lab4-Static.png",
     previewImg2: "/assets/preview/Analog-Lab4-Dynamic.png",
     previewLabel1: "9-Corner Static Staircase, INL & DNL (ViVA)",
@@ -200,8 +240,86 @@ export const projects: Project[] = [
     appStore: null,
     videoDemo: null,
   },
+  {
+    id: "analog-lab5-opamp",
+    category: "ic-analog",
+    layoutType: "analog",
+    processNode: "16-nm FinFET (ADFP)",
+    metrics: "74.8–75.0 dB Gain · 131.6–144.7 kHz GBW · 60.2°–60.8° PM · 73.2–78.8 nW",
+    imageBg: "dark",
+    title: "Sub-100-nW 16-nm FinFET Two-Stage Op-Amp",
+    subtitle: "Analog IC Design · Weak-Inversion FinFET Miller Amplifier",
+    description:
+      "Sub-100-nW two-stage Miller-compensated operational amplifier with a nulling resistor and a 100-µA PMOS current source designed in the ADFP 16-nm FinFET virtual process (tsmcN16) at VDD = 0.8 V driving a 1-pF capacitive load across TT, FF, and SS corners.",
+    contribution:
+      "Designed the weak-inversion FinFET op-amp (all 11 devices at L = 240 nm) with an 18.07-nA VT-referenced beta-multiplier (R = 2.2 MΩ, K = 4) and Miller compensation (RC = 750 kΩ, CC = 300 fF) in Cadence Virtuoso, exported CDL netlists, and simulated TT, FF, and SS corners in Synopsys HSPICE and WaveView. Achieved 74.76 to 74.97 dB DC gain, 131.61 to 144.67 kHz GBW, 60.16° to 60.77° phase margin, >75 dB gain margin, and 73.24 to 78.82 nW power (cutting power by 17% in the final output-stage scaling iteration), alongside a trimmed 100.00-µA current source across all corners.",
+    zh: {
+      title: "次 100-nW 16-nm FinFET 兩級運算放大器",
+      subtitle: "類比積體電路設計 · 弱反轉區 FinFET 密勒補償放大器",
+      metrics: "增益 74.8–75.0 dB · GBW 131.6–144.7 kHz · 相位裕度 60.2°–60.8° · 功耗 73.2–78.8 nW",
+      description:
+        "採用 ADFP 16-nm FinFET 虛擬製程（tsmcN16）於 VDD = 0.8 V 設計之次 100-nW 兩級密勒補償運算放大器（含歸零電阻）與 100-µA PMOS 電流源，驅動 1-pF 電容負載並於 TT、FF 與 SS 製程角落全面驗證。",
+      contribution:
+        "在 Cadence Virtuoso 設計全弱反轉區 FinFET 運算放大器（11 顆電晶體皆採 L = 240 nm）、18.07-nA VT 參考 Beta 倍增器偏壓電路（R = 2.2 MΩ、K = 4）與密勒補償網路（RC = 750 kΩ、CC = 300 fF），匯出 CDL 網表後以 Synopsys HSPICE 與 WaveView 驗證 TT/FF/SS 角落。最終達成 74.76 至 74.97 dB 直流增益、131.61 至 144.67 kHz 單位增益頻寬、60.16° 至 60.77° 相位裕度、大於 75 dB 增益裕度與 73.24 至 78.82 nW 總功耗（最終輸出級縮放迭代使功耗降低 17%），電流源亦於三角落精準達成 100.00 µA。",
+    },
+    image: "/assets/lab5_2_sch.png",
+    previewImg: null,
+    previewImg2: null,
+    technologies: [
+      "Cadence Virtuoso",
+      "Synopsys HSPICE",
+      "WaveView",
+      "16-nm FinFET (ADFP)",
+      "Weak Inversion",
+      "Miller Compensation",
+      "Corner Analysis",
+    ],
+    github: null,
+    appStore: null,
+    videoDemo: null,
+  },
 
   /* ================= EMBEDDED / HARDWARE ================= */
+  {
+    id: "iotracker",
+    category: "embedded",
+    processNode: "Custom 65×31 mm PCB · ESP32-S3",
+    metrics: "MPU-9250 DMP IRQ · R/P/Y Shock · BQ24072 + TPS62040",
+    title: "IoTracker — Low-Power Smart Cargo PCB",
+    subtitle: "Semiconductor Sensors & Devices · Custom ESP32-S3 PCB",
+    description:
+      "A compact 65×31 mm low-power custom PCB evolution of the IoT Container Tracking System built around an ESP32-S3-WROOM-1, MPU-9250 9-axis IMU, BME280 environmental sensor, NEO-8M GPS, and SSD1306 OLED with hardware power-path management and real-time directional shock detection.",
+    contribution:
+      "Engineered the ESP32-S3 low-power firmware and sensor bring-up on our custom 2-layer KiCad PCB (BQ24072 USB-C Li-Ion charger, TPS62040 buck converter, software-gated SYS_EN rail, and ADC battery gauge). Configured the MPU-9250 Digital Motion Processor (DMP) at 10 Hz with active-low latched hardware interrupts (IMU_INT) and 6-axis quaternion Roll/Pitch/Yaw fusion to classify impact orientation—signaling vertical/tilted shocks with a red LED and horizontal/flat shocks with a yellow LED—while streaming telemetry over Wi-Fi/MQTT and updating the OLED display.",
+    zh: {
+      title: "IoTracker 低功耗智慧貨櫃追蹤自製 PCB",
+      subtitle: "半導體感測器與元件期末專題 · ESP32-S3 客製電路板",
+      metrics: "MPU-9250 DMP 硬體中斷 · 姿態角衝擊判別 · BQ24072 + TPS62040",
+      description:
+        "延續物聯網貨櫃追蹤系統全面微型化與低功耗升級之 65×31 mm 客製電路板，整合 ESP32-S3-WROOM-1、MPU-9250 九軸慣性感測器、BME280 環境感測器、NEO-8M GPS、SSD1306 OLED 螢幕與完整電池電源管理，支援即時方向性衝擊偵測。",
+      contribution:
+        "負責客製雙層 KiCad 電路板（整合 BQ24072 USB-C 鋰電池充電管理、TPS62040 高效率降壓穩壓器、SYS_EN 電源閘控與電池電壓量測）上的 ESP32-S3 低功耗韌體與感測器整合。設定 MPU-9250 內部 DMP（10 Hz）搭配低電位鎖存硬體中斷腳位（IMU_INT）與六軸四元數姿態解算（Roll／Pitch／Yaw），即時判別衝擊方向並以 RGB LED 顯示（紅色代表垂直／傾斜衝擊、黃色代表水平衝擊），同時透過 Wi-Fi／MQTT 上傳感測資料並顯示於 OLED。",
+    },
+    image: "/assets/IoTracker-Board.png",
+    previewImg: "/assets/preview/IoTracker-PCB.png",
+    previewImg2: "/assets/preview/IoTracker-2.png",
+    previewLabel1: "Populated KiCad 3D Render of IoTracker v1.00 PCB",
+    previewLabel2: "IoTracker v1.00 Bottom Silkscreen & Test Pads Render",
+    technologies: [
+      "ESP32-S3",
+      "KiCad PCB",
+      "MPU-9250 DMP",
+      "Hardware Interrupts",
+      "BME280",
+      "NEO-8M GPS",
+      "SSD1306 OLED",
+      "BQ24072 / TPS62040",
+      "MQTT",
+    ],
+    github: "https://github.com/Lunardy2509/IoTracker",
+    appStore: null,
+    videoDemo: "/assets/IoTracker-Demo.mp4",
+  },
   {
     id: "iot-container",
     category: "embedded",
